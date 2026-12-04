@@ -1,4 +1,4 @@
-package com.example.examplemod;
+package com.ndefix.artheon;
 
 
 import net.neoforged.bus.api.IEventBus;

@@ -1,8 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.example.examplemod.mixin",
-  "compatibilityLevel": "JAVA_18",
+  "package": "com.ndefix.artheon.mixin",
+  "refmap": "${mod_id}.refmap.json",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [
     "MixinTitleScreen"
@@ -12,3 +13,4 @@
     "defaultRequire": 1
   }
 }
+  
