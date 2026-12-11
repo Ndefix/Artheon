@@ -1,21 +1,64 @@
 package com.ndefix.artheon;
 
-
+import com.ndefix.artheon.artifact.ArtifactActivation;
+import com.ndefix.artheon.network.ActivateArtifactPayload;
+import com.ndefix.artheon.registry.ModItems;
+import com.ndefix.artheon.registry.ModRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(Constants.MOD_ID)
-public class ExampleMod {
+public class ArtheonModNeoForge {
 
-    public ExampleMod(IEventBus eventBus) {
+    public ArtheonModNeoForge(IEventBus eventBus, Dist dist) {
 
-        // This method is invoked by the NeoForge mod loader when it is ready
-        // to load your mod. You can access NeoForge and Common code in this
-        // project.
-
-        // Use NeoForge to bootstrap the Common mod.
         Constants.LOG.info("Hello NeoForge world!");
-        CommonClass.init();
 
+        eventBus.addListener(ArtheonModNeoForge::onRegister);
+        eventBus.addListener(ArtheonModNeoForge::onRegisterPayloads);
+
+        // Client classes are touched only inside this branch, so a dedicated server never loads them.
+        if (dist.isClient()) {
+            ArtheonModNeoForgeClient.init(eventBus);
+        }
+
+        CommonClass.init();
+    }
+
+    private static void onRegister(RegisterEvent event) {
+
+        event.register(Registries.ENTITY_TYPE,
+                helper -> ModRegistries.registerEntityTypes((id, type) -> helper.register(id, type)));
+
+        event.register(Registries.DATA_COMPONENT_TYPE,
+                helper -> ModRegistries.registerDataComponents((id, type) -> helper.register(id, type)));
+        event.register(Registries.ITEM,
+                helper -> ModRegistries.registerItems((id, item) -> helper.register(id, item)));
+        event.register(Registries.CREATIVE_MODE_TAB,
+                helper -> ModRegistries.registerCreativeTabs(CreativeModeTab::builder,
+                        (id, tab) -> helper.register(id, tab)));
+    }
+
+
+
+    private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
+
+        // The argument is the network protocol version. Increase it when the packet format changes.
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(ActivateArtifactPayload.TYPE, ActivateArtifactPayload.STREAM_CODEC,
+                (payload, context) -> {
+                    if (context.player() instanceof ServerPlayer player) {
+                        ArtifactActivation.handle(player);
+                    }
+                });
     }
 }

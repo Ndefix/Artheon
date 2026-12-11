@@ -1,4 +1,18 @@
-package com.ndefix.artheon.registery;
+package com.ndefix.artheon.registry;
 
-public class ModItems {
+import com.ndefix.artheon.item.HeartOfSingularityItem;
+import com.ndefix.artheon.item.WayfarersAnchorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+
+public final class ModItems {
+
+    public static final Item WAYFARERS_ANCHOR = new WayfarersAnchorItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+
+    public static final Item HEART_OF_SINGULARITY = new HeartOfSingularityItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
+    private ModItems() {
+    }
 }

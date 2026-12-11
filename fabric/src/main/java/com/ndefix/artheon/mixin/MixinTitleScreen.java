@@ -1,6 +1,6 @@
-package com.example.examplemod.mixin;
+package com.ndefix.artheon.mixin;
 
-import com.example.examplemod.Constants;
+import com.ndefix.artheon.Constants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import org.spongepowered.asm.mixin.Mixin;

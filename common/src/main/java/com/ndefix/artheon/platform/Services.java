@@ -1,7 +1,7 @@
-package com.example.examplemod.platform;
+package com.ndefix.artheon.platform;
 
-import com.example.examplemod.Constants;
-import com.example.examplemod.platform.services.IPlatformHelper;
+import com.ndefix.artheon.Constants;
+import com.ndefix.artheon.platform.services.IPlatformHelper;
 
 import java.util.ServiceLoader;
 

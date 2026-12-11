@@ -1,4 +1,24 @@
-package com.ndefix.artheon.registery;
+package com.ndefix.artheon.registry;
 
-public class ModDataComponents {
+import com.mojang.serialization.Codec;
+import com.ndefix.artheon.component.AnchorLocation;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+
+public final class ModDataComponents {
+
+    /** The remembered position. Absent when nothing is saved. */
+    public static final DataComponentType<AnchorLocation> ANCHOR_LOCATION = DataComponentType.<AnchorLocation>builder()
+            .persistent(AnchorLocation.CODEC)
+            .networkSynchronized(AnchorLocation.STREAM_CODEC)
+            .build();
+
+    /** Level game time at which the anchor becomes usable again. */
+    public static final DataComponentType<Long> READY_AT_TICK = DataComponentType.<Long>builder()
+            .persistent(Codec.LONG)
+            .networkSynchronized(ByteBufCodecs.VAR_LONG)
+            .build();
+
+    private ModDataComponents() {
+    }
 }

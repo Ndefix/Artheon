@@ -1,0 +1,44 @@
+{
+  "item.artheon.wayfarers_anchor": "Wayfarer's Anchor",
+
+  "tooltip.artheon.wayfarers_anchor.description": "Use to save your position. Use again to return to it.",
+  "tooltip.artheon.wayfarers_anchor.empty": "No position saved",
+  "tooltip.artheon.wayfarers_anchor.saved": "Saved position: %s, %s, %s",
+  "tooltip.artheon.wayfarers_anchor.dimension": "Dimension: %s",
+  "message.artheon.wayfarers_anchor.use_slot_hint": "Put the anchor in the artifact slot and press %s",
+  "key.artheon.activate_artifact": "Use artifact",
+  "key.categories.artheon": "Artheon",
+
+  "message.artheon.wayfarers_anchor.saved": "Position saved: %s, %s, %s",
+  "message.artheon.wayfarers_anchor.cleared": "Saved position cleared",
+  "message.artheon.wayfarers_anchor.cooldown": "The anchor is recharging: %s",
+  "message.artheon.wayfarers_anchor.riding": "You cannot use the anchor while riding",
+  "message.artheon.wayfarers_anchor.fail.wrong_dimension": "The saved position is in another dimension: %s",
+  "message.artheon.wayfarers_anchor.fail.invalid": "The saved position is invalid",
+  "message.artheon.wayfarers_anchor.fail.out_of_bounds": "That position is outside the world limits",
+  "message.artheon.wayfarers_anchor.fail.not_loaded": "The saved position is too far away (area not loaded)",
+  "message.artheon.wayfarers_anchor.fail.blocked": "That position is obstructed",
+  "message.artheon.wayfarers_anchor.fail.dangerous": "That position is dangerous",
+  "message.artheon.wayfarers_anchor.fail.no_ground": "There is no solid ground there",
+
+  "artheon.dimension.minecraft.overworld": "Overworld",
+  "artheon.dimension.minecraft.the_nether": "The Nether",
+  "artheon.dimension.minecraft.the_end": "The End",
+
+  "item.artheon.heart_of_singularity": "Heart of Singularity",
+  "entity.artheon.singularity": "Singularity",
+  "death.attack.artheon.singularity": "%1$s was crushed by a singularity",
+
+  "tooltip.artheon.heart_of_singularity.description": "Works only from the artifact slot. Press %s to create a singularity.",
+  "tooltip.artheon.heart_of_singularity.effect": "Pulls hostile mobs, items and XP within 8 blocks for 6 seconds, then releases a gravity wave",
+  "tooltip.artheon.heart_of_singularity.cooldown": "Recharging: %s",
+
+  "message.artheon.heart_of_singularity.use_slot_hint": "Put the heart in the artifact slot and press %s",
+  "message.artheon.heart_of_singularity.cooldown": "The heart is recharging: %s",
+  "message.artheon.heart_of_singularity.fail.not_loaded": "The area in front of you is not loaded",
+  "message.artheon.heart_of_singularity.fail.no_space": "There is no room for a singularity here",
+  "message.artheon.heart_of_singularity.fail.already_active": "Your singularity is still active",
+  "message.artheon.heart_of_singularity.fail.too_many": "Too many singularities in this world",
+
+  "itemGroup.artheon.main": "Artheon"
+}

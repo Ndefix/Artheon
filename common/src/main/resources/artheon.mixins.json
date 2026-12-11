@@ -3,14 +3,22 @@
   "minVersion": "0.8",
   "package": "com.ndefix.artheon.mixin",
   "refmap": "${mod_id}.refmap.json",
-  "compatibilityLevel": "JAVA_18",
-  "mixins": [],
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemEntityAccessor",
+    "MixinInventoryMenu",
+    "MixinPlayer",
+    "MixinServerPlayer"
+  ],
   "client": [
-    "MixinMinecraft"
+    "MixinMinecraft",
+    "client.AbstractContainerScreenAccessor",
+    "client.MixinCreativeModeInventoryScreen",
+    "client.MixinGui",
+    "client.MixinInventoryScreen"
   ],
   "server": [],
   "injectors": {
     "defaultRequire": 1
   }
 }
-

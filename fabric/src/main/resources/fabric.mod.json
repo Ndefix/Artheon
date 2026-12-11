@@ -16,7 +16,10 @@
     "environment": "*",
     "entrypoints": {
         "main": [
-            "com.example.examplemod.ExampleMod"
+            "com.ndefix.artheon.ArtheonModFabric"
+        ],
+        "client": [
+            "com.ndefix.artheon.ArtheonModFabricClient"
         ]
     },
     "mixins": [
