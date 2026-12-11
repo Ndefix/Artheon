@@ -21,6 +21,9 @@ public final class ModTags {
     public static final TagKey<EntityType<?>> SINGULARITY_IMMUNE =
             TagKey.create(Registries.ENTITY_TYPE, Constants.id("singularity_immune"));
 
+    /** Entities the Seal of a Hundred Blades never strikes (bosses). Extendable by datapacks. */
+    public static final TagKey<EntityType<?>> BLADE_SEAL_IMMUNE =
+            TagKey.create(Registries.ENTITY_TYPE, Constants.id("blade_seal_immune"));
     private ModTags() {
     }
 }

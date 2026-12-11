@@ -1,6 +1,7 @@
 package com.ndefix.artheon.registry;
 
 import com.ndefix.artheon.item.HeartOfSingularityItem;
+import com.ndefix.artheon.item.SealOfAHundredBladesItem;
 import com.ndefix.artheon.item.WayfarersAnchorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -11,6 +12,9 @@ public final class ModItems {
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
     public static final Item HEART_OF_SINGULARITY = new HeartOfSingularityItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
+    public static final Item SEAL_OF_A_HUNDRED_BLADES = new SealOfAHundredBladesItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     private ModItems() {

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "artheon:singularity"
+    "artheon:singularity",
+    "artheon:blade_seal"
   ]
 }

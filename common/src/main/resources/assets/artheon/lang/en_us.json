@@ -40,5 +40,21 @@
   "message.artheon.heart_of_singularity.fail.already_active": "Your singularity is still active",
   "message.artheon.heart_of_singularity.fail.too_many": "Too many singularities in this world",
 
+  "item.artheon.seal_of_a_hundred_blades": "Seal of a Hundred Blades",
+  "entity.artheon.blade_seal": "Blade Seal",
+  "entity.artheon.falling_blade": "Spectral Blade",
+  "death.attack.artheon.blade_seal": "%1$s was cut down by a hundred blades",
+
+  "tooltip.artheon.seal_of_a_hundred_blades.description": "Works only from the artifact slot. Press %s to open the seal where you are looking.",
+  "tooltip.artheon.seal_of_a_hundred_blades.effect": "For 6 seconds, up to 100 spectral blades fall from a seal above the target area onto the hostile mobs below",
+  "tooltip.artheon.seal_of_a_hundred_blades.cooldown": "Recharging: %s",
+
+  "message.artheon.seal_of_a_hundred_blades.use_slot_hint": "Put the seal in the artifact slot and press %s",
+  "message.artheon.seal_of_a_hundred_blades.cooldown": "The seal is recharging: %s",
+  "message.artheon.seal_of_a_hundred_blades.fail.not_loaded": "The area you are looking at is not loaded",
+  "message.artheon.seal_of_a_hundred_blades.fail.no_space": "There is not enough free space above for the seal",
+  "message.artheon.seal_of_a_hundred_blades.fail.already_active": "Your seal is still active",
+  "message.artheon.seal_of_a_hundred_blades.fail.too_many": "Too many seals in this world",
+
   "itemGroup.artheon.main": "Artheon"
 }

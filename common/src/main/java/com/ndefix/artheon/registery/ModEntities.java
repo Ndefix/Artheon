@@ -1,5 +1,7 @@
 package com.ndefix.artheon.registry;
 
+import com.ndefix.artheon.seal.BladeSealEntity;
+import com.ndefix.artheon.seal.FallingBladeEntity;
 import com.ndefix.artheon.singularity.SingularityEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -16,6 +18,28 @@ public final class ModEntities {
             .clientTrackingRange(10)
             .updateInterval(20)
             .build("singularity");
+
+    /** The circle of the Seal of a Hundred Blades. Same rules as the singularity. */
+    public static final EntityType<BladeSealEntity> BLADE_SEAL = EntityType.Builder
+            .<BladeSealEntity>of(BladeSealEntity::new, MobCategory.MISC)
+            .sized(1.0F, 1.0F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(10)
+            .updateInterval(20)
+            .build("blade_seal");
+
+    /** One falling blade. Lives a few ticks, motion is simulated on both sides, so a low update interval is enough. */
+    public static final EntityType<FallingBladeEntity> FALLING_BLADE = EntityType.Builder
+            .<FallingBladeEntity>of(FallingBladeEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(8)
+            .updateInterval(20)
+            .build("falling_blade");
 
     private ModEntities() {
     }
