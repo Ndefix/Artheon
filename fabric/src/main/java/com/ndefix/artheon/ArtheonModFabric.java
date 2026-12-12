@@ -1,17 +1,15 @@
 package com.ndefix.artheon;
 
 import com.ndefix.artheon.artifact.ArtifactActivation;
+import com.ndefix.artheon.loot.FabricChestLoot;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
-import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.registry.ModRegistries;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 
 public class ArtheonModFabric implements ModInitializer {
 
@@ -32,6 +30,8 @@ public class ArtheonModFabric implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(ActivateArtifactPayload.TYPE, ActivateArtifactPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ActivateArtifactPayload.TYPE,
                 (payload, context) -> ArtifactActivation.handle(context.player()));
+
+        FabricChestLoot.register();
 
         CommonClass.init();
     }

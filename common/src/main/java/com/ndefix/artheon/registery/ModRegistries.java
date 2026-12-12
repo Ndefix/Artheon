@@ -25,6 +25,7 @@ public final class ModRegistries {
     }
 
     public static void registerItems(BiConsumer<ResourceLocation, Item> register) {
+        register.accept(Constants.id("relic_core"), com.ndefix.artheon.registry.ModItems.RELIC_CORE);
         register.accept(Constants.id("wayfarers_anchor"), com.ndefix.artheon.registry.ModItems.WAYFARERS_ANCHOR);
         register.accept(Constants.id("heart_of_singularity"), com.ndefix.artheon.registry.ModItems.HEART_OF_SINGULARITY);
         register.accept(Constants.id("seal_of_a_hundred_blades"), com.ndefix.artheon.registry.ModItems.SEAL_OF_A_HUNDRED_BLADES);

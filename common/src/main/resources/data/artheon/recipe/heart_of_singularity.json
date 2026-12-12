@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ONO",
+    "OKO"
+  ],
+  "key": {
+    "O": { "item": "minecraft:crying_obsidian" },
+    "N": { "item": "minecraft:netherite_ingot" },
+    "K": { "item": "artheon:relic_core" }
+  },
+  "result": { "id": "artheon:heart_of_singularity", "count": 1 }
+}

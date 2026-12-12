@@ -1,6 +1,8 @@
 {
   "item.artheon.wayfarers_anchor": "Wayfarer's Anchor",
 
+  "item.artheon.relic_core": "Relic Core",
+
   "tooltip.artheon.wayfarers_anchor.description": "Use to save your position. Use again to return to it.",
   "tooltip.artheon.wayfarers_anchor.empty": "No position saved",
   "tooltip.artheon.wayfarers_anchor.saved": "Saved position: %s, %s, %s",

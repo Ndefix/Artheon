@@ -8,6 +8,9 @@ import net.minecraft.world.item.Rarity;
 
 public final class ModItems {
 
+    /** Crafting component of every artifact. Found in structure chests and craftable from one diamond. */
+    public static final Item RELIC_CORE = new Item(new Item.Properties().rarity(Rarity.UNCOMMON));
+
     public static final Item WAYFARERS_ANCHOR = new WayfarersAnchorItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 

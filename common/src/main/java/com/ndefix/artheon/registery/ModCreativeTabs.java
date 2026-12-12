@@ -15,8 +15,9 @@ public final class ModCreativeTabs {
     public static CreativeModeTab build(CreativeModeTab.Builder builder) {
         return builder
                 .title(Component.translatable("itemGroup." + Constants.MOD_ID + ".main"))
-                .icon(() -> new ItemStack(com.ndefix.artheon.registry.ModItems.HEART_OF_SINGULARITY))
+                .icon(() -> new ItemStack(com.ndefix.artheon.registry.ModItems.RELIC_CORE))
                 .displayItems((parameters, output) -> {
+                    output.accept(com.ndefix.artheon.registry.ModItems.RELIC_CORE);
                     output.accept(com.ndefix.artheon.registry.ModItems.WAYFARERS_ANCHOR);
                     output.accept(com.ndefix.artheon.registry.ModItems.HEART_OF_SINGULARITY);
                     output.accept(com.ndefix.artheon.registry.ModItems.SEAL_OF_A_HUNDRED_BLADES);

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "entries": [
+    "artheon:relic_core_common",
+    "artheon:relic_core_rich"
+  ]
+}
