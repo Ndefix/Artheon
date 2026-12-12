@@ -1,6 +1,7 @@
 package com.ndefix.artheon;
 
 import com.ndefix.artheon.client.ArtifactKeyMappings;
+import com.ndefix.artheon.client.render.AegisDomeRenderer;
 import com.ndefix.artheon.client.render.BladeSealRenderer;
 import com.ndefix.artheon.client.render.FallingBladeRenderer;
 import com.ndefix.artheon.client.render.SingularityRenderer;
@@ -20,6 +21,7 @@ public class ArtheonModFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SINGULARITY, SingularityRenderer::new);
         EntityRendererRegistry.register(ModEntities.BLADE_SEAL, BladeSealRenderer::new);
         EntityRendererRegistry.register(ModEntities.FALLING_BLADE, FallingBladeRenderer::new);
+        EntityRendererRegistry.register(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
         KeyBindingHelper.registerKeyBinding(ArtifactKeyMappings.ACTIVATE);
 
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {

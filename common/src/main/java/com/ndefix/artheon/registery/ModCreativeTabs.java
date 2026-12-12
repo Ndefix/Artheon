@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
                     output.accept(com.ndefix.artheon.registry.ModItems.WAYFARERS_ANCHOR);
                     output.accept(com.ndefix.artheon.registry.ModItems.HEART_OF_SINGULARITY);
                     output.accept(com.ndefix.artheon.registry.ModItems.SEAL_OF_A_HUNDRED_BLADES);
+                    output.accept(com.ndefix.artheon.registry.ModItems.AEGIS_OF_THE_UNBROKEN);
                 })
 
                 .build();

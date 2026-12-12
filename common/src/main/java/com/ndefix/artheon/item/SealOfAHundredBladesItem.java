@@ -3,6 +3,7 @@ package com.ndefix.artheon.item;
 import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.artifact.ArtifactCooldown;
+import com.ndefix.artheon.artifact.ArtifactTooltip;
 import com.ndefix.artheon.artifact.SlotActivatable;
 import com.ndefix.artheon.client.ClientLevelAccess;
 import com.ndefix.artheon.seal.BladeSealSpawner;
@@ -27,7 +28,7 @@ import java.util.List;
 public class SealOfAHundredBladesItem extends Item implements SlotActivatable {
 
     private static final String MESSAGE = "message." + Constants.MOD_ID + ".seal_of_a_hundred_blades.";
-    private static final String TOOLTIP = "tooltip." + Constants.MOD_ID + ".seal_of_a_hundred_blades.";
+    private static final ChatFormatting ACCENT = ChatFormatting.GOLD;
 
     public SealOfAHundredBladesItem(Properties properties) {
         super(properties);
@@ -79,22 +80,16 @@ public class SealOfAHundredBladesItem extends Item implements SlotActivatable {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
 
-        tooltip.add(Component.translatable(TOOLTIP + "description",
-                Component.keybind(ArtifactActivation.KEY_TRANSLATION)).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable(TOOLTIP + "effect").withStyle(ChatFormatting.GOLD));
+        ArtifactTooltip.header(tooltip);
+        ArtifactTooltip.description(tooltip, "seal_of_a_hundred_blades.description");
+        ArtifactTooltip.effect(tooltip, ACCENT, "seal_of_a_hundred_blades.effect.1", "seal_of_a_hundred_blades.effect.2");
 
-        Level level = null;
-        try {
-            level = ClientLevelAccess.get();
-        } catch (LinkageError ignored) {
-            // Client classes unavailable (tooltip requested on a dedicated server): skip the cooldown line.
-        }
-        if (level != null) {
-            int remaining = ArtifactCooldown.remaining(stack, level.getGameTime(), BladeSealStats.COOLDOWN_TICKS);
-            if (remaining > 0) {
-                tooltip.add(Component.translatable(TOOLTIP + "cooldown", ArtifactCooldown.format(remaining))
-                        .withStyle(ChatFormatting.RED));
-            }
-        }
+        ArtifactTooltip.blank(tooltip);
+        ArtifactTooltip.stat(tooltip, ACCENT, "stat.radius", ArtifactTooltip.blocks(BladeSealStats.RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "stat.duration", ArtifactTooltip.seconds(BladeSealStats.ACTIVE_TICKS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "stat.blades", Component.literal(Integer.toString(BladeSealStats.MAX_BLADES)));
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, BladeSealStats.COOLDOWN_TICKS);
+
+        ArtifactTooltip.recharging(tooltip, stack, BladeSealStats.COOLDOWN_TICKS);
     }
 }

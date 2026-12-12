@@ -1,5 +1,6 @@
 package com.ndefix.artheon.registry;
 
+import com.ndefix.artheon.aegis.AegisDomeEntity;
 import com.ndefix.artheon.seal.BladeSealEntity;
 import com.ndefix.artheon.seal.FallingBladeEntity;
 import com.ndefix.artheon.singularity.SingularityEntity;
@@ -40,6 +41,17 @@ public final class ModEntities {
             .clientTrackingRange(8)
             .updateInterval(20)
             .build("falling_blade");
+
+    /** The dome of the Aegis of the Unbroken. Same rules as the singularity. */
+    public static final EntityType<AegisDomeEntity> AEGIS_DOME = EntityType.Builder
+            .<AegisDomeEntity>of(AegisDomeEntity::new, MobCategory.MISC)
+            .sized(1.0F, 1.0F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(10)
+            .updateInterval(20)
+            .build("aegis_dome");
 
     private ModEntities() {
     }

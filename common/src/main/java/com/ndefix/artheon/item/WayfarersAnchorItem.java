@@ -2,6 +2,7 @@ package com.ndefix.artheon.item;
 
 import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.artifact.ArtifactActivation;
+import com.ndefix.artheon.artifact.ArtifactTooltip;
 import com.ndefix.artheon.artifact.SlotActivatable;
 import com.ndefix.artheon.client.ClientLevelAccess;
 import com.ndefix.artheon.component.AnchorLocation;
@@ -38,6 +39,7 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
 
     private static final String MESSAGE = "message." + Constants.MOD_ID + ".wayfarers_anchor.";
     private static final String TOOLTIP = "tooltip." + Constants.MOD_ID + ".wayfarers_anchor.";
+    private static final ChatFormatting ACCENT = ChatFormatting.AQUA;
 
     public WayfarersAnchorItem(Properties properties) {
         super(properties);
@@ -170,33 +172,25 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
 
-        tooltip.add(Component.translatable(TOOLTIP + "description",
-                Component.keybind(ArtifactActivation.KEY_TRANSLATION)).withStyle(ChatFormatting.GRAY));
+        ArtifactTooltip.header(tooltip);
+        ArtifactTooltip.description(tooltip, "wayfarers_anchor.description.1", "wayfarers_anchor.description.2");
 
+        ArtifactTooltip.blank(tooltip);
         AnchorLocation saved = stack.get(ModDataComponents.ANCHOR_LOCATION);
         if (saved == null) {
             tooltip.add(Component.translatable(TOOLTIP + "empty").withStyle(ChatFormatting.DARK_GRAY));
         } else {
-            tooltip.add(Component.translatable(TOOLTIP + "saved",
-                    Mth.floor(saved.x()), Mth.floor(saved.y()), Mth.floor(saved.z())).withStyle(ChatFormatting.AQUA));
-            tooltip.add(Component.translatable(TOOLTIP + "dimension", dimensionName(saved.dimension()))
-                    .withStyle(ChatFormatting.DARK_AQUA));
-            tooltip.add(Component.translatable(TOOLTIP + "sneak_hint",
-                    Component.keybind(ArtifactActivation.KEY_TRANSLATION)).withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable(TOOLTIP + "saved").withStyle(ACCENT));
+            ArtifactTooltip.stat(tooltip, ACCENT, "wayfarers_anchor.position", Component.literal(
+                    Mth.floor(saved.x()) + ", " + Mth.floor(saved.y()) + ", " + Mth.floor(saved.z())));
+            ArtifactTooltip.stat(tooltip, ACCENT, "wayfarers_anchor.dimension", dimensionName(saved.dimension()));
+            tooltip.add(Component.translatable(TOOLTIP + "sneak_hint", ArtifactTooltip.activationKey())
+                    .withStyle(ChatFormatting.DARK_GRAY));
         }
 
-        Level level = null;
-        try {
-            level = ClientLevelAccess.get();
-        } catch (LinkageError ignored) {
-            // Client classes are unavailable (tooltip requested on a dedicated server); skip the cooldown line.
-        }
-        if (level != null) {
-            int remaining = getRemainingCooldownTicks(stack, level.getGameTime());
-            if (remaining > 0) {
-                tooltip.add(Component.translatable(TOOLTIP + "cooldown", formatDuration(remaining))
-                        .withStyle(ChatFormatting.RED));
-            }
-        }
+        ArtifactTooltip.blank(tooltip);
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, COOLDOWN_TICKS);
+
+        ArtifactTooltip.recharging(tooltip, stack, COOLDOWN_TICKS);
     }
 }

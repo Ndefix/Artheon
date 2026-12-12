@@ -3,10 +3,24 @@
 
   "item.artheon.relic_core": "Relic Core",
 
-  "tooltip.artheon.wayfarers_anchor.description": "Use to save your position. Use again to return to it.",
+  "tooltip.artheon.artifact": "Artifact",
+  "tooltip.artheon.slot_only": "Works only from the artifact slot.",
+  "tooltip.artheon.recharging": "Recharging: %s",
+  "tooltip.artheon.unit.blocks": "%s blocks",
+  "tooltip.artheon.unit.seconds": "%s s",
+  "tooltip.artheon.stat.radius": "Radius: %s",
+  "tooltip.artheon.stat.wave_radius": "Wave radius: %s",
+  "tooltip.artheon.stat.duration": "Duration: %s",
+  "tooltip.artheon.stat.blades": "Blades: %s",
+  "tooltip.artheon.stat.cooldown": "Cooldown: %s",
+
+  "tooltip.artheon.wayfarers_anchor.description.1": "Press [%s] to save your position.",
+  "tooltip.artheon.wayfarers_anchor.description.2": "Press it again to return there.",
   "tooltip.artheon.wayfarers_anchor.empty": "No position saved",
-  "tooltip.artheon.wayfarers_anchor.saved": "Saved position: %s, %s, %s",
+  "tooltip.artheon.wayfarers_anchor.saved": "Saved position",
+  "tooltip.artheon.wayfarers_anchor.position": "Position: %s",
   "tooltip.artheon.wayfarers_anchor.dimension": "Dimension: %s",
+  "tooltip.artheon.wayfarers_anchor.sneak_hint": "Sneak + [%s] to clear it",
   "message.artheon.wayfarers_anchor.use_slot_hint": "Put the anchor in the artifact slot and press %s",
   "key.artheon.activate_artifact": "Use artifact",
   "key.categories.artheon": "Artheon",
@@ -31,9 +45,9 @@
   "entity.artheon.singularity": "Singularity",
   "death.attack.artheon.singularity": "%1$s was crushed by a singularity",
 
-  "tooltip.artheon.heart_of_singularity.description": "Works only from the artifact slot. Press %s to create a singularity.",
-  "tooltip.artheon.heart_of_singularity.effect": "Pulls hostile mobs, items and XP within 8 blocks for 6 seconds, then releases a gravity wave",
-  "tooltip.artheon.heart_of_singularity.cooldown": "Recharging: %s",
+  "tooltip.artheon.heart_of_singularity.description": "Press [%s] to create a singularity.",
+  "tooltip.artheon.heart_of_singularity.effect.1": "Pulls in hostile mobs, items and XP.",
+  "tooltip.artheon.heart_of_singularity.effect.2": "Damages mobs and ends with a gravity wave.",
 
   "message.artheon.heart_of_singularity.use_slot_hint": "Put the heart in the artifact slot and press %s",
   "message.artheon.heart_of_singularity.cooldown": "The heart is recharging: %s",
@@ -47,9 +61,9 @@
   "entity.artheon.falling_blade": "Spectral Blade",
   "death.attack.artheon.blade_seal": "%1$s was cut down by a hundred blades",
 
-  "tooltip.artheon.seal_of_a_hundred_blades.description": "Works only from the artifact slot. Press %s to open the seal where you are looking.",
-  "tooltip.artheon.seal_of_a_hundred_blades.effect": "For 6 seconds, up to 100 spectral blades fall from a seal above the target area onto the hostile mobs below",
-  "tooltip.artheon.seal_of_a_hundred_blades.cooldown": "Recharging: %s",
+  "tooltip.artheon.seal_of_a_hundred_blades.description": "Press [%s] to open the seal where you look.",
+  "tooltip.artheon.seal_of_a_hundred_blades.effect.1": "Spectral blades fall from the seal",
+  "tooltip.artheon.seal_of_a_hundred_blades.effect.2": "onto the hostile mobs below.",
 
   "message.artheon.seal_of_a_hundred_blades.use_slot_hint": "Put the seal in the artifact slot and press %s",
   "message.artheon.seal_of_a_hundred_blades.cooldown": "The seal is recharging: %s",
@@ -57,6 +71,19 @@
   "message.artheon.seal_of_a_hundred_blades.fail.no_space": "There is not enough free space above for the seal",
   "message.artheon.seal_of_a_hundred_blades.fail.already_active": "Your seal is still active",
   "message.artheon.seal_of_a_hundred_blades.fail.too_many": "Too many seals in this world",
+
+  "item.artheon.aegis_of_the_unbroken": "Aegis of the Unbroken",
+  "entity.artheon.aegis_dome": "Aegis Dome",
+
+  "tooltip.artheon.aegis_of_the_unbroken.description": "Works only from the artifact slot. Press %s to raise a protective dome.",
+  "tooltip.artheon.aegis_of_the_unbroken.effect": "Throws hostile mobs out, keeps them out and destroys their projectiles for 8 seconds. Players inside gain Resistance and Absorption",
+  "tooltip.artheon.aegis_of_the_unbroken.cooldown": "Recharging: %s",
+
+  "message.artheon.aegis_of_the_unbroken.use_slot_hint": "Put the aegis in the artifact slot and press %s",
+  "message.artheon.aegis_of_the_unbroken.cooldown": "The aegis is recharging: %s",
+  "message.artheon.aegis_of_the_unbroken.fail.not_loaded": "The area around you is not loaded",
+  "message.artheon.aegis_of_the_unbroken.fail.already_active": "Your aegis is still active",
+  "message.artheon.aegis_of_the_unbroken.fail.too_many": "Too many domes in this world",
 
   "itemGroup.artheon.main": "Artheon"
 }

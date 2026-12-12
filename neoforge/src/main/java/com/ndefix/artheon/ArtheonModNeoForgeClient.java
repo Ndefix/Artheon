@@ -1,6 +1,7 @@
 package com.ndefix.artheon;
 
 import com.ndefix.artheon.client.ArtifactKeyMappings;
+import com.ndefix.artheon.client.render.AegisDomeRenderer;
 import com.ndefix.artheon.client.render.BladeSealRenderer;
 import com.ndefix.artheon.client.render.FallingBladeRenderer;
 import com.ndefix.artheon.client.render.SingularityRenderer;
@@ -40,5 +41,6 @@ final class ArtheonModNeoForgeClient {
         event.registerEntityRenderer(ModEntities.SINGULARITY, SingularityRenderer::new);
         event.registerEntityRenderer(ModEntities.BLADE_SEAL, BladeSealRenderer::new);
         event.registerEntityRenderer(ModEntities.FALLING_BLADE, FallingBladeRenderer::new);
+        event.registerEntityRenderer(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
     }
 }

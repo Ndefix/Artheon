@@ -3,8 +3,8 @@ package com.ndefix.artheon.item;
 import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.artifact.ArtifactCooldown;
+import com.ndefix.artheon.artifact.ArtifactTooltip;
 import com.ndefix.artheon.artifact.SlotActivatable;
-import com.ndefix.artheon.client.ClientLevelAccess;
 import com.ndefix.artheon.singularity.SingularitySpawner;
 import com.ndefix.artheon.singularity.SingularityStats;
 import com.ndefix.artheon.teleport.AnchorEffects;
@@ -27,7 +27,7 @@ import java.util.List;
 public class HeartOfSingularityItem extends Item implements SlotActivatable {
 
     private static final String MESSAGE = "message." + Constants.MOD_ID + ".heart_of_singularity.";
-    private static final String TOOLTIP = "tooltip." + Constants.MOD_ID + ".heart_of_singularity.";
+    private static final ChatFormatting ACCENT = ChatFormatting.LIGHT_PURPLE;
 
     public HeartOfSingularityItem(Properties properties) {
         super(properties);
@@ -79,22 +79,17 @@ public class HeartOfSingularityItem extends Item implements SlotActivatable {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
 
-        tooltip.add(Component.translatable(TOOLTIP + "description",
-                Component.keybind(ArtifactActivation.KEY_TRANSLATION)).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable(TOOLTIP + "effect").withStyle(ChatFormatting.DARK_PURPLE));
+        ArtifactTooltip.header(tooltip);
+        ArtifactTooltip.description(tooltip, "heart_of_singularity.description");
+        ArtifactTooltip.effect(tooltip, ACCENT, "heart_of_singularity.effect.1", "heart_of_singularity.effect.2");
 
-        Level level = null;
-        try {
-            level = ClientLevelAccess.get();
-        } catch (LinkageError ignored) {
-            // Client classes unavailable (tooltip requested on a dedicated server): skip the cooldown line.
-        }
-        if (level != null) {
-            int remaining = ArtifactCooldown.remaining(stack, level.getGameTime(), SingularityStats.COOLDOWN_TICKS);
-            if (remaining > 0) {
-                tooltip.add(Component.translatable(TOOLTIP + "cooldown", ArtifactCooldown.format(remaining))
-                        .withStyle(ChatFormatting.RED));
-            }
-        }
+        ArtifactTooltip.blank(tooltip);
+        ArtifactTooltip.stat(tooltip, ACCENT, "stat.radius", ArtifactTooltip.blocks(SingularityStats.RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "stat.wave_radius", ArtifactTooltip.blocks(SingularityStats.WAVE_RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "stat.duration",
+                ArtifactTooltip.seconds(SingularityStats.CHARGE_TICKS + SingularityStats.ACTIVE_TICKS));
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, SingularityStats.COOLDOWN_TICKS);
+
+        ArtifactTooltip.recharging(tooltip, stack, SingularityStats.COOLDOWN_TICKS);
     }
 }

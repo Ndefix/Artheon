@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "DKD",
+    "D D"
+  ],
+  "key": {
+    "G": { "item": "minecraft:golden_apple" },
+    "S": { "item": "minecraft:shield" },
+    "D": { "item": "minecraft:diamond" },
+    "K": { "item": "artheon:relic_core" }
+  },
+  "result": { "id": "artheon:aegis_of_the_unbroken", "count": 1 }
+}

@@ -24,6 +24,11 @@ public final class ModTags {
     /** Entities the Seal of a Hundred Blades never strikes (bosses). Extendable by datapacks. */
     public static final TagKey<EntityType<?>> BLADE_SEAL_IMMUNE =
             TagKey.create(Registries.ENTITY_TYPE, Constants.id("blade_seal_immune"));
+
+    /** Entities the Aegis of the Unbroken never repels (bosses). Its projectile destruction ignores this tag. */
+    public static final TagKey<EntityType<?>> AEGIS_IMMUNE =
+            TagKey.create(Registries.ENTITY_TYPE, Constants.id("aegis_immune"));
+
     private ModTags() {
     }
 }

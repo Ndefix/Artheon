@@ -29,12 +29,14 @@ public final class ModRegistries {
         register.accept(Constants.id("wayfarers_anchor"), com.ndefix.artheon.registry.ModItems.WAYFARERS_ANCHOR);
         register.accept(Constants.id("heart_of_singularity"), com.ndefix.artheon.registry.ModItems.HEART_OF_SINGULARITY);
         register.accept(Constants.id("seal_of_a_hundred_blades"), com.ndefix.artheon.registry.ModItems.SEAL_OF_A_HUNDRED_BLADES);
+        register.accept(Constants.id("aegis_of_the_unbroken"), com.ndefix.artheon.registry.ModItems.AEGIS_OF_THE_UNBROKEN);
     }
 
     public static void registerEntityTypes(BiConsumer<ResourceLocation, EntityType<?>> register) {
         register.accept(Constants.id("singularity"), com.ndefix.artheon.registry.ModEntities.SINGULARITY);
         register.accept(Constants.id("blade_seal"), com.ndefix.artheon.registry.ModEntities.BLADE_SEAL);
         register.accept(Constants.id("falling_blade"), com.ndefix.artheon.registry.ModEntities.FALLING_BLADE);
+        register.accept(Constants.id("aegis_dome"), com.ndefix.artheon.registry.ModEntities.AEGIS_DOME);
     }
 
     public static void registerCreativeTabs(Supplier<CreativeModeTab.Builder> loaderBuilder,
