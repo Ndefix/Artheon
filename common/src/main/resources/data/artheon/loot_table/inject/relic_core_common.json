@@ -16,9 +16,11 @@
         { "condition": "minecraft:random_chance", "chance": 0.1 }
       ],
       "entries": [
-        { "type": "minecraft:item", "name": "artheon:wayfarers_anchor", "weight": 3 },
+        { "type": "minecraft:item", "name": "artheon:wayfarers_anchor", "weight": 1  },
         { "type": "minecraft:item", "name": "artheon:heart_of_singularity", "weight": 1 },
-        { "type": "minecraft:item", "name": "artheon:seal_of_a_hundred_blades", "weight": 1 }
+        { "type": "minecraft:item", "name": "artheon:seal_of_a_hundred_blades", "weight": 1 },
+        { "type": "minecraft:item", "name": "artheon:aegis_of_the_unbroken", "weight": 1 },
+        { "type": "minecraft:item", "name": "artheon:stormcallers_sigil", "weight": 1 }
       ]
     }
   ]

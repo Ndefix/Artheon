@@ -4,6 +4,7 @@ import com.ndefix.artheon.aegis.AegisDomeEntity;
 import com.ndefix.artheon.seal.BladeSealEntity;
 import com.ndefix.artheon.seal.FallingBladeEntity;
 import com.ndefix.artheon.singularity.SingularityEntity;
+import com.ndefix.artheon.storm.StormArcEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
@@ -52,6 +53,17 @@ public final class ModEntities {
             .clientTrackingRange(10)
             .updateInterval(20)
             .build("aegis_dome");
+
+    /** One lightning arc of the Stormcaller's Sigil. Lives about half a second. */
+    public static final EntityType<StormArcEntity> STORM_ARC = EntityType.Builder
+            .<StormArcEntity>of(StormArcEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(8)
+            .updateInterval(20)
+            .build("storm_arc");
 
     private ModEntities() {
     }

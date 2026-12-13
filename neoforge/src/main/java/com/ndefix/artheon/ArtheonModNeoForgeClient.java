@@ -1,10 +1,7 @@
 package com.ndefix.artheon;
 
 import com.ndefix.artheon.client.ArtifactKeyMappings;
-import com.ndefix.artheon.client.render.AegisDomeRenderer;
-import com.ndefix.artheon.client.render.BladeSealRenderer;
-import com.ndefix.artheon.client.render.FallingBladeRenderer;
-import com.ndefix.artheon.client.render.SingularityRenderer;
+import com.ndefix.artheon.client.render.*;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
 import com.ndefix.artheon.registry.ModEntities;
 import net.minecraft.client.Minecraft;
@@ -42,5 +39,6 @@ final class ArtheonModNeoForgeClient {
         event.registerEntityRenderer(ModEntities.BLADE_SEAL, BladeSealRenderer::new);
         event.registerEntityRenderer(ModEntities.FALLING_BLADE, FallingBladeRenderer::new);
         event.registerEntityRenderer(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
+        event.registerEntityRenderer(ModEntities.STORM_ARC, StormArcRenderer::new);
     }
 }

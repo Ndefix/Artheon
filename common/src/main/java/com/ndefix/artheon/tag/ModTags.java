@@ -29,6 +29,10 @@ public final class ModTags {
     public static final TagKey<EntityType<?>> AEGIS_IMMUNE =
             TagKey.create(Registries.ENTITY_TYPE, Constants.id("aegis_immune"));
 
+    /** Entities the Stormcaller's Sigil never targets (bosses). Extendable by datapacks. */
+    public static final TagKey<EntityType<?>> STORMCALLER_IMMUNE =
+            TagKey.create(Registries.ENTITY_TYPE, Constants.id("stormcaller_immune"));
+
     private ModTags() {
     }
 }

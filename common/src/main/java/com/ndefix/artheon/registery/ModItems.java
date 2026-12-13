@@ -1,9 +1,6 @@
 package com.ndefix.artheon.registry;
 
-import com.ndefix.artheon.item.AegisOfTheUnbrokenItem;
-import com.ndefix.artheon.item.HeartOfSingularityItem;
-import com.ndefix.artheon.item.SealOfAHundredBladesItem;
-import com.ndefix.artheon.item.WayfarersAnchorItem;
+import com.ndefix.artheon.item.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
@@ -22,6 +19,9 @@ public final class ModItems {
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     public static final Item AEGIS_OF_THE_UNBROKEN = new AegisOfTheUnbrokenItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
+    public static final Item STORMCALLERS_SIGIL = new StormcallersSigilItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     private ModItems() {
