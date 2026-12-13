@@ -1,32 +1,64 @@
-# MultiLoader Template
+<p align="center">
+  <img src="docs/logo.png" alt="Artheon logo" width="200">
+</p>
 
-This project provides a Gradle project template that can compile Minecraft mods for multiple modloaders using a common project for the sources. This project does not require any third party libraries or dependencies. If you have any questions or want to discuss the project, please join our [Discord](https://discord.myceliummod.network).
+<h1 align="center">Artheon</h1>
 
-## Getting Started
+<p align="center">
+  Powerful artifacts, a dedicated artifact slot and a handful of spectacular abilities for Minecraft 1.21.1.<br>
+  Available for <b>Fabric</b> and <b>NeoForge</b>.
+</p>
 
-### IntelliJ IDEA
-This guide will show how to import the MultiLoader Template into IntelliJ IDEA. The setup process is roughly equivalent to setting up the modloaders independently and should be very familiar to anyone who has worked with their MDKs.
+---
 
-1. Clone or download this repository to your computer.
-2. Configure the project by setting the properties in the `gradle.properties` file. You will also need to change the `rootProject.name`  property in `settings.gradle`, this should match the folder name of your project, or else IDEA may complain.
-3. Open the template's root folder as a new project in IDEA. This is the folder that contains this README.md file and the gradlew executable.
-4. If your default JVM/JDK is not Java 21 you will encounter an error when opening the project. This error is fixed by going to `File > Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JVM` and changing the value to a valid Java 21 JVM. You will also need to set the Project SDK to Java 21. This can be done by going to `File > Project Structure > Project SDK`. Once both have been set open the Gradle tab in IDEA and click the refresh button to reload the project.
-5. Open your Run/Debug Configurations. Under the `Application` category there should now be options to run Fabric and NeoForge projects. Select one of the client options and try to run it.
-6. Assuming you were able to run the game in step 5 your workspace should now be set up.
+## About
 
-### Eclipse
-While it is possible to use this template in Eclipse it is not recommended. During the development of this template multiple critical bugs and quirks related to Eclipse were found at nearly every level of the required build tools. While we continue to work with these tools to report and resolve issues support for projects like these are not there yet. For now Eclipse is considered unsupported by this project. The development cycle for build tools is notoriously slow so there are no ETAs available.
+Artheon adds a set of rare **artifacts**: relics that do not work from your hotbar, but from a
+dedicated **artifact slot** in your inventory. Equip one, press a single key, and unleash its power.
 
-## Development Guide
-When using this template the majority of your mod should be developed in the `common` project. The `common` project is compiled against the vanilla game and is used to hold code that is shared between the different loader-specific versions of your mod. The `common` project has no knowledge or access to ModLoader specific code, apis, or concepts. Code that requires something from a specific loader must be done through the project that is specific to that loader, such as the `fabric` or `neoforge` projects.
+- A new artifact slot in the player inventory, shown next to the hotbar on the HUD.
+- Five unique artifacts, each with its own visuals, sounds and cooldown.
+- Artifacts are found in structure chests and crafted from a **Relic Core**.
+- Artifacts stay in the slot when you have keep inventory enabled, and drop on death otherwise.
 
-Loader specific projects such as the `fabric` and `neoforge` project are used to load the `common` project into the game. These projects also define code that is specific to that loader. Loader specific projects can access all the code in the `common` project. It is important to remember that the `common` project can not access code from loader specific projects.
+## Controls
 
-## Removing Platforms and Loaders
-While this template has support for many modloaders, new loaders may appear in the future, and existing loaders may become less relevant.
+Put an artifact into the artifact slot and press **G** (default; rebind it under
+*Controls > Artheon > Use artifact*). Shift-click moves items to and from the slot.
 
-Removing loader specific projects is as easy as deleting the folder, and removing the `include("projectname")` line from the `settings.gradle` file.
-For example if you wanted to remove support for `forge` you would follow the following steps:
+## Loot
 
-1. Delete the subproject folder. For example, delete `MultiLoader-Template/forge`.
-2. Remove the project from `settings.gradle`. For example, remove `include("forge")`. 
+Relic Cores and artifacts can be found in structure chests (mineshafts, dungeons, temples,
+shipwrecks, buried treasure, pillager outposts, ruined portals, strongholds). Richer structures
+(Ancient City, Bastion treasure, End City, Woodland Mansion, Trial Chambers rewards) have a
+much better chance.
+
+## Installation
+
+| Loader | Requirements |
+|---|---|
+| Fabric | Minecraft 1.21.1, Fabric Loader 0.16.9+, [Fabric API](https://modrinth.com/mod/fabric-api) |
+| NeoForge | Minecraft 1.21.1, NeoForge 21.1.80+ |
+
+1. Download the file for your loader from the [Releases](../../releases) page (or Modrinth / CurseForge).
+2. Put it into your `mods` folder.
+3. Install the mod **on both the client and the server** when playing multiplayer.
+
+## Compatibility
+
+- Java 21.
+- Server-safe: artifact logic runs on the server, clients only render effects.
+- Datapack friendly: items allowed in the artifact slot and entities immune to each
+  artifact are controlled by tags (`artheon:artifacts`, `artheon:singularity_immune`,
+  `artheon:blade_seal_immune`, `artheon:aegis_immune`, `artheon:stormcaller_immune`).
+
+
+Built jars appear in `fabric/build/libs` and `neoforge/build/libs`.
+
+## License
+
+See the [LICENSE](LICENSE) file.
+
+## Author
+
+Made by **Ndefix_**.
