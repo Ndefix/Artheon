@@ -10,7 +10,7 @@
     "L": { "item": "minecraft:lightning_rod" },
     "A": { "item": "minecraft:amethyst_shard" },
     "K": { "item": "artheon:relic_core" },
-    "B": { "item": "minecraft:breeze_rod" }
+    "B": { "item": "minecraft:netherite_ingot" }
   },
   "result": { "id": "artheon:stormcallers_sigil", "count": 1 }
 }
