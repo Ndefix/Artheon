@@ -21,6 +21,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import java.util.Optional;
 
 import java.util.List;
 
@@ -72,6 +74,11 @@ public class SealOfAHundredBladesItem extends Item implements SlotActivatable {
     }
 
     @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        return ArtifactTooltip.banner(ACCENT);
+    }
+
+    @Override
     public boolean isFoil(ItemStack stack) {
         return true;
     }
@@ -85,9 +92,9 @@ public class SealOfAHundredBladesItem extends Item implements SlotActivatable {
         ArtifactTooltip.effect(tooltip, ACCENT, "seal_of_a_hundred_blades.effect.1", "seal_of_a_hundred_blades.effect.2");
 
         ArtifactTooltip.blank(tooltip);
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.radius", ArtifactTooltip.blocks(BladeSealStats.RADIUS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.duration", ArtifactTooltip.seconds(BladeSealStats.ACTIVE_TICKS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.blades", Component.literal(Integer.toString(BladeSealStats.MAX_BLADES)));
+        ArtifactTooltip.stat(tooltip, ACCENT, "RADIUS", ArtifactTooltip.blocks(BladeSealStats.RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "DURATION", ArtifactTooltip.seconds(BladeSealStats.ACTIVE_TICKS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "COUNT", Component.literal(Integer.toString(BladeSealStats.MAX_BLADES)));
         ArtifactTooltip.cooldownStat(tooltip, ACCENT, BladeSealStats.COOLDOWN_TICKS);
 
         ArtifactTooltip.recharging(tooltip, stack, BladeSealStats.COOLDOWN_TICKS);

@@ -5,11 +5,13 @@ import com.ndefix.artheon.client.ClientLevelAccess;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 /**
  * Shared tooltip layout of every artifact, so all artifacts look the same and the numbers come from the
@@ -23,6 +25,15 @@ public final class ArtifactTooltip {
     private static final String BULLET = "\u2022 ";
 
     private ArtifactTooltip() {
+    }
+
+    /**
+     * Value for Item#getTooltipImage: the divider under the item name, tinted with the accent colour.
+     * Drawn by the client class ArtifactBannerTooltip, which each loader registers on startup.
+     */
+    public static Optional<TooltipComponent> banner(ChatFormatting accent) {
+        Integer color = accent.getColor();
+        return Optional.of(new ArtifactBanner(color != null ? color : 0xFFFFFF));
     }
 
     /** The activation key, highlighted. Pass it as the first argument of any line that contains "%s". */
@@ -63,8 +74,18 @@ public final class ArtifactTooltip {
                         .withStyle(ChatFormatting.GRAY)));
     }
 
+    /** Same as above, but with an icon instead of the bullet. */
+    public static void stat(List<Component> tooltip, ChatFormatting accent, TooltipIcon icon, String key, Component value) {
+        // The empty parent keeps the icon font away from the space and the text (children inherit the parent style).
+        tooltip.add(Component.empty()
+                .append(icon.component(accent))
+                .append(Component.literal(" "))
+                .append(Component.translatable(PREFIX + key, value.copy().withStyle(ChatFormatting.WHITE))
+                        .withStyle(ChatFormatting.GRAY)));
+    }
+
     public static void cooldownStat(List<Component> tooltip, ChatFormatting accent, int totalTicks) {
-        stat(tooltip, accent, "stat.cooldown", Component.literal(ArtifactCooldown.format(totalTicks)));
+        stat(tooltip, accent, TooltipIcon.COOLDOWN, "stat.cooldown", Component.literal(ArtifactCooldown.format(totalTicks)));
     }
 
     public static MutableComponent blocks(double amount) {

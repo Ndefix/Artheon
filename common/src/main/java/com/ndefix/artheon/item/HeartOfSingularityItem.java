@@ -20,6 +20,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import java.util.Optional;
+import com.ndefix.artheon.artifact.TooltipIcon;
 
 import java.util.List;
 
@@ -71,6 +74,11 @@ public class HeartOfSingularityItem extends Item implements SlotActivatable {
     }
 
     @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        return ArtifactTooltip.banner(ACCENT);
+    }
+
+    @Override
     public boolean isFoil(ItemStack stack) {
         return true;
     }
@@ -84,9 +92,9 @@ public class HeartOfSingularityItem extends Item implements SlotActivatable {
         ArtifactTooltip.effect(tooltip, ACCENT, "heart_of_singularity.effect.1", "heart_of_singularity.effect.2");
 
         ArtifactTooltip.blank(tooltip);
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.radius", ArtifactTooltip.blocks(SingularityStats.RADIUS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.wave_radius", ArtifactTooltip.blocks(SingularityStats.WAVE_RADIUS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.duration",
+        ArtifactTooltip.stat(tooltip, ACCENT, "TooltipIcon.RADIUS", ArtifactTooltip.blocks(SingularityStats.RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "TooltipIcon.RADIUS", ArtifactTooltip.blocks(SingularityStats.WAVE_RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "TooltipIcon.DURATION",
                 ArtifactTooltip.seconds(SingularityStats.CHARGE_TICKS + SingularityStats.ACTIVE_TICKS));
         ArtifactTooltip.cooldownStat(tooltip, ACCENT, SingularityStats.COOLDOWN_TICKS);
 

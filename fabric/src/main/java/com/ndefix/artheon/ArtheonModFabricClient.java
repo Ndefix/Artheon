@@ -9,6 +9,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import com.ndefix.artheon.artifact.ArtifactBanner;
+import com.ndefix.artheon.client.ArtifactBannerTooltip;
+import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 
 public class ArtheonModFabricClient implements ClientModInitializer {
 
@@ -21,6 +24,9 @@ public class ArtheonModFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
         EntityRendererRegistry.register(ModEntities.STORM_ARC, StormArcRenderer::new);
         KeyBindingHelper.registerKeyBinding(ArtifactKeyMappings.ACTIVATE);
+
+        TooltipComponentCallback.EVENT.register(data ->
+                data instanceof ArtifactBanner banner ? new ArtifactBannerTooltip(banner) : null);
 
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             if (ArtifactKeyMappings.pollActivation(minecraft)) {

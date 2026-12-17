@@ -11,6 +11,9 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
+import com.ndefix.artheon.artifact.ArtifactBanner;
+import com.ndefix.artheon.client.ArtifactBannerTooltip;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 
 /** Client-only NeoForge wiring. Only ever loaded when running on the physical client. */
 final class ArtheonModNeoForgeClient {
@@ -22,6 +25,7 @@ final class ArtheonModNeoForgeClient {
         modEventBus.addListener(ArtheonModNeoForgeClient::onRegisterKeyMappings);
         NeoForge.EVENT_BUS.addListener(ArtheonModNeoForgeClient::onClientTick);
         modEventBus.addListener(ArtheonModNeoForgeClient::onRegisterRenderers);
+        modEventBus.addListener(ArtheonModNeoForgeClient::onRegisterTooltipComponents);
     }
 
     private static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
@@ -41,4 +45,9 @@ final class ArtheonModNeoForgeClient {
         event.registerEntityRenderer(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
         event.registerEntityRenderer(ModEntities.STORM_ARC, StormArcRenderer::new);
     }
+
+    private static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(ArtifactBanner.class, ArtifactBannerTooltip::new);
+    }
+
 }

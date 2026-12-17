@@ -25,6 +25,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import java.util.Optional;
 
 import java.util.List;
 import java.util.Locale;
@@ -164,6 +166,11 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
     }
 
     @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        return ArtifactTooltip.banner(ACCENT);
+    }
+
+    @Override
     public boolean isFoil(ItemStack stack) {
         return stack.has(ModDataComponents.ANCHOR_LOCATION) || super.isFoil(stack);
     }
@@ -181,9 +188,9 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
             tooltip.add(Component.translatable(TOOLTIP + "empty").withStyle(ChatFormatting.DARK_GRAY));
         } else {
             tooltip.add(Component.translatable(TOOLTIP + "saved").withStyle(ACCENT));
-            ArtifactTooltip.stat(tooltip, ACCENT, "wayfarers_anchor.position", Component.literal(
+            ArtifactTooltip.stat(tooltip, ACCENT, "LOCATION", Component.literal(
                     Mth.floor(saved.x()) + ", " + Mth.floor(saved.y()) + ", " + Mth.floor(saved.z())));
-            ArtifactTooltip.stat(tooltip, ACCENT, "wayfarers_anchor.dimension", dimensionName(saved.dimension()));
+            ArtifactTooltip.stat(tooltip, ACCENT, "LOCATION", dimensionName(saved.dimension()));
             tooltip.add(Component.translatable(TOOLTIP + "sneak_hint", ArtifactTooltip.activationKey())
                     .withStyle(ChatFormatting.DARK_GRAY));
         }

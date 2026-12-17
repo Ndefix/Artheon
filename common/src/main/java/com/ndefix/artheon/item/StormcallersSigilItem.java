@@ -20,6 +20,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import java.util.Optional;
 
 import java.util.List;
 
@@ -71,6 +73,13 @@ public class StormcallersSigilItem extends Item implements SlotActivatable {
     }
 
     @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        return ArtifactTooltip.banner(ACCENT);
+    }
+
+
+
+    @Override
     public boolean isFoil(ItemStack stack) {
         return true;
     }
@@ -84,12 +93,12 @@ public class StormcallersSigilItem extends Item implements SlotActivatable {
         ArtifactTooltip.effect(tooltip, ACCENT, "stormcallers_sigil.effect.1", "stormcallers_sigil.effect.2");
 
         ArtifactTooltip.blank(tooltip);
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.damage",
+        ArtifactTooltip.stat(tooltip, ACCENT, "DAMAGE",
                 Component.literal(Integer.toString(Math.round(StormcallerStats.BASE_DAMAGE))));
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.targets",
+        ArtifactTooltip.stat(tooltip, ACCENT, "COUNT",
                 Component.literal(Integer.toString(StormcallerStats.MAX_TARGETS)));
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.range", ArtifactTooltip.blocks(StormcallerStats.TARGET_RANGE));
-        ArtifactTooltip.stat(tooltip, ACCENT, "stat.chain_range", ArtifactTooltip.blocks(StormcallerStats.CHAIN_RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, "RANGE", ArtifactTooltip.blocks(StormcallerStats.TARGET_RANGE));
+        ArtifactTooltip.stat(tooltip, ACCENT, "BOLT", ArtifactTooltip.blocks(StormcallerStats.CHAIN_RADIUS));
         ArtifactTooltip.cooldownStat(tooltip, ACCENT, StormcallerStats.COOLDOWN_TICKS);
 
         ArtifactTooltip.recharging(tooltip, stack, StormcallerStats.COOLDOWN_TICKS);

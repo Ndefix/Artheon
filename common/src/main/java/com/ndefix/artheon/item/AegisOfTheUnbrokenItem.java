@@ -5,6 +5,7 @@ import com.ndefix.artheon.aegis.AegisSpawner;
 import com.ndefix.artheon.aegis.AegisStats;
 import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.artifact.ArtifactCooldown;
+import com.ndefix.artheon.artifact.ArtifactTooltip;
 import com.ndefix.artheon.artifact.SlotActivatable;
 import com.ndefix.artheon.client.ClientLevelAccess;
 import com.ndefix.artheon.teleport.AnchorEffects;
@@ -20,6 +21,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import java.util.Optional;
+import com.ndefix.artheon.artifact.TooltipIcon;
 
 import java.util.List;
 
@@ -68,6 +72,11 @@ public class AegisOfTheUnbrokenItem extends Item implements SlotActivatable {
     private static void deny(ServerLevel level, ServerPlayer player, MutableComponent message) {
         player.displayClientMessage(message.withStyle(ChatFormatting.RED), true);
         AnchorEffects.playDenied(level, player.position());
+    }
+
+    @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        return ArtifactTooltip.banner(ChatFormatting.AQUA);
     }
 
     @Override
