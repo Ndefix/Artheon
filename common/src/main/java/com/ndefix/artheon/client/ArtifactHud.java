@@ -1,13 +1,14 @@
 package com.ndefix.artheon.client;
 
+import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.artifact.ArtifactContainer;
 import com.ndefix.artheon.artifact.ArtifactHolder;
+import com.ndefix.artheon.artifact.SlotActivatable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.ndefix.artheon.Constants;
-import net.minecraft.resources.ResourceLocation;
 
 /** Client-only. Draws occupied artifact slot(s) next to the hotbar. Never reference from server-side code. */
 public final class ArtifactHud {
@@ -21,19 +22,19 @@ public final class ArtifactHud {
     /** Half of the hotbar width (182 px / 2). */
     private static final int HOTBAR_HALF_WIDTH = 91;
 
-    private static final int COLOR_BACKGROUND = 0x80000000;
-    private static final int COLOR_BORDER = 0xFF8B8B8B;
+    private static final ResourceLocation SLOT_TEXTURE = Constants.id("textures/gui/artifact_slot.png");
 
     private ArtifactHud() {
     }
 
-    public static void render(GuiGraphics graphics) {
+    public static void render(GuiGraphics graphics, float partialTick) {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
-        if (player == null || minecraft.options.hideGui) {
+        if (player == null || minecraft.level == null || minecraft.options.hideGui) {
             return;
         }
 
+        float now = minecraft.level.getGameTime() + partialTick;
         ArtifactContainer container = ArtifactHolder.containerOf(player);
         int baseX = graphics.guiWidth() / 2 + HOTBAR_HALF_WIDTH + GAP_FROM_HOTBAR;
         int y = graphics.guiHeight() - FRAME;
@@ -50,7 +51,12 @@ public final class ArtifactHud {
             drawFrame(graphics, x, y);
             // Same 3 px inset the vanilla hotbar uses for its items.
             graphics.renderItem(stack, x + 3, y + 3);
-            graphics.renderItemDecorations(minecraft.font, stack, x + 3, y + 3);
+            if (stack.getItem() instanceof SlotActivatable artifact) {
+                // Replaces the vanilla overlay, which is lost on relog and cannot show the remaining time.
+                ArtifactCooldownIndicator.render(graphics, minecraft.font, i, stack, artifact, x, y, now);
+            } else {
+                graphics.renderItemDecorations(minecraft.font, stack, x + 3, y + 3);
+            }
             drawn++;
         }
     }
@@ -58,5 +64,4 @@ public final class ArtifactHud {
     private static void drawFrame(GuiGraphics graphics, int x, int y) {
         graphics.blit(SLOT_TEXTURE, x, y, 0, 0, FRAME, FRAME, FRAME, FRAME);
     }
-    private static final ResourceLocation SLOT_TEXTURE = Constants.id("textures/gui/artifact_slot.png");
 }

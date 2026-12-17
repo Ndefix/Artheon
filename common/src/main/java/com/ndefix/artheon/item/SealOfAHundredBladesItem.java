@@ -74,6 +74,16 @@ public class SealOfAHundredBladesItem extends Item implements SlotActivatable {
     }
 
     @Override
+    public int cooldownTicks() {
+        return BladeSealStats.COOLDOWN_TICKS;
+    }
+
+    @Override
+    public ChatFormatting accent() {
+        return ACCENT;
+    }
+
+    @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
         return ArtifactTooltip.banner(ACCENT);
     }

@@ -8,6 +8,7 @@ import com.ndefix.artheon.artifact.ArtifactCooldown;
 import com.ndefix.artheon.artifact.ArtifactTooltip;
 import com.ndefix.artheon.artifact.SlotActivatable;
 import com.ndefix.artheon.client.ClientLevelAccess;
+import com.ndefix.artheon.singularity.SingularityStats;
 import com.ndefix.artheon.teleport.AnchorEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -72,6 +73,16 @@ public class AegisOfTheUnbrokenItem extends Item implements SlotActivatable {
     private static void deny(ServerLevel level, ServerPlayer player, MutableComponent message) {
         player.displayClientMessage(message.withStyle(ChatFormatting.RED), true);
         AnchorEffects.playDenied(level, player.position());
+    }
+
+    @Override
+    public int cooldownTicks() {
+        return SingularityStats.COOLDOWN_TICKS;
+    }
+
+    @Override
+    public ChatFormatting accent() {
+        return ChatFormatting.AQUA;
     }
 
     @Override

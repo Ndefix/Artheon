@@ -10,6 +10,12 @@ import java.util.Locale;
 /** Shared cooldown handling: persistent value on the stack plus the vanilla icon overlay. */
 public final class ArtifactCooldown {
 
+    /**
+     * The client clock can run slightly behind the server clock (it is only resynchronised periodically), which would
+     * make a fresh cooldown look longer than its total. The HUD tolerates this much before treating a value as stale.
+     */
+    private static final float HUD_SLACK_TICKS = 40.0F;
+
     private ArtifactCooldown() {
     }
 
@@ -24,6 +30,22 @@ public final class ArtifactCooldown {
             return 0;
         }
         return (int) remaining;
+    }
+
+    /**
+     * Client side, for smooth animation: remaining ticks as a float (pass gameTime + partialTick), 0 if ready.
+     * The result never exceeds totalTicks.
+     */
+    public static float remainingSmooth(ItemStack stack, float now, int totalTicks) {
+        Long readyAt = stack.get(ModDataComponents.READY_AT_TICK);
+        if (readyAt == null) {
+            return 0.0F;
+        }
+        float remaining = readyAt - now;
+        if (remaining <= 0.0F || remaining > totalTicks + HUD_SLACK_TICKS) {
+            return 0.0F;
+        }
+        return Math.min(remaining, totalTicks);
     }
 
     public static void start(ServerPlayer player, Item item, ItemStack stack, long now, int totalTicks) {

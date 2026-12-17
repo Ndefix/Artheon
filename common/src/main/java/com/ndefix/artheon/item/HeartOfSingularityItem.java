@@ -74,6 +74,16 @@ public class HeartOfSingularityItem extends Item implements SlotActivatable {
     }
 
     @Override
+    public int cooldownTicks() {
+        return SingularityStats.COOLDOWN_TICKS;
+    }
+
+    @Override
+    public ChatFormatting accent() {
+        return ACCENT;
+    }
+
+    @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
         return ArtifactTooltip.banner(ACCENT);
     }

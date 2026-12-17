@@ -12,13 +12,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
+/**
+ * Every tooltip of the game ends up in renderTooltipInternal, on Fabric and on NeoForge.
+ * Vanilla order: background, translate(0, 0, 400), text, images.
+ */
 @Mixin(GuiGraphics.class)
 public abstract class MixinGuiGraphics {
 
-    /** Every tooltip of the game ends up in this method, on Fabric and on NeoForge. TAIL = after text and images. */
+    /** Right after the background and right before the text: the first translate() call of the method. */
+    @Inject(method = "renderTooltipInternal",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V", ordinal = 0))
+    private void artheon$renderTooltipInterior(Font font, List<ClientTooltipComponent> components, int mouseX,
+                                               int mouseY, ClientTooltipPositioner positioner, CallbackInfo ci) {
+        ArtifactTooltipFrame.renderInterior((GuiGraphics) (Object) this, font, components, mouseX, mouseY, positioner);
+    }
+
+    /** After text and images. */
     @Inject(method = "renderTooltipInternal", at = @At("TAIL"))
     private void artheon$renderTooltipFrame(Font font, List<ClientTooltipComponent> components, int mouseX,
                                             int mouseY, ClientTooltipPositioner positioner, CallbackInfo ci) {
-        ArtifactTooltipFrame.render((GuiGraphics) (Object) this, font, components, mouseX, mouseY, positioner);
+        ArtifactTooltipFrame.renderFrame((GuiGraphics) (Object) this, font, components, mouseX, mouseY, positioner);
     }
 }
