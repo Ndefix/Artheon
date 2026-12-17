@@ -102,9 +102,9 @@ public class HeartOfSingularityItem extends Item implements SlotActivatable {
         ArtifactTooltip.effect(tooltip, ACCENT, "heart_of_singularity.effect.1", "heart_of_singularity.effect.2");
 
         ArtifactTooltip.blank(tooltip);
-        ArtifactTooltip.stat(tooltip, ACCENT, "TooltipIcon.RADIUS", ArtifactTooltip.blocks(SingularityStats.RADIUS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "TooltipIcon.RADIUS", ArtifactTooltip.blocks(SingularityStats.WAVE_RADIUS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "TooltipIcon.DURATION",
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RADIUS, "stat.radius", ArtifactTooltip.blocks(SingularityStats.RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RADIUS, "stat.wave_radius", ArtifactTooltip.blocks(SingularityStats.WAVE_RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.DURATION, "stat.duration",
                 ArtifactTooltip.seconds(SingularityStats.CHARGE_TICKS + SingularityStats.ACTIVE_TICKS));
         ArtifactTooltip.cooldownStat(tooltip, ACCENT, SingularityStats.COOLDOWN_TICKS);
 

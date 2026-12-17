@@ -4,6 +4,7 @@ import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.artifact.ArtifactTooltip;
 import com.ndefix.artheon.artifact.SlotActivatable;
+import com.ndefix.artheon.artifact.TooltipIcon;
 import com.ndefix.artheon.client.ClientLevelAccess;
 import com.ndefix.artheon.component.AnchorLocation;
 import com.ndefix.artheon.registry.ModDataComponents;
@@ -197,12 +198,9 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
         if (saved == null) {
             tooltip.add(Component.translatable(TOOLTIP + "empty").withStyle(ChatFormatting.DARK_GRAY));
         } else {
-            tooltip.add(Component.translatable(TOOLTIP + "saved").withStyle(ACCENT));
-            ArtifactTooltip.stat(tooltip, ACCENT, "LOCATION", Component.literal(
+            ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.LOCATION, "stat.position", Component.literal(
                     Mth.floor(saved.x()) + ", " + Mth.floor(saved.y()) + ", " + Mth.floor(saved.z())));
-            ArtifactTooltip.stat(tooltip, ACCENT, "LOCATION", dimensionName(saved.dimension()));
-            tooltip.add(Component.translatable(TOOLTIP + "sneak_hint", ArtifactTooltip.activationKey())
-                    .withStyle(ChatFormatting.DARK_GRAY));
+            ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.LOCATION, "stat.dimension", dimensionName(saved.dimension()));
         }
 
         ArtifactTooltip.blank(tooltip);

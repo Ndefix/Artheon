@@ -1,10 +1,7 @@
 package com.ndefix.artheon.item;
 
 import com.ndefix.artheon.Constants;
-import com.ndefix.artheon.artifact.ArtifactActivation;
-import com.ndefix.artheon.artifact.ArtifactCooldown;
-import com.ndefix.artheon.artifact.ArtifactTooltip;
-import com.ndefix.artheon.artifact.SlotActivatable;
+import com.ndefix.artheon.artifact.*;
 import com.ndefix.artheon.client.ClientLevelAccess;
 import com.ndefix.artheon.seal.BladeSealSpawner;
 import com.ndefix.artheon.seal.BladeSealStats;
@@ -102,9 +99,9 @@ public class SealOfAHundredBladesItem extends Item implements SlotActivatable {
         ArtifactTooltip.effect(tooltip, ACCENT, "seal_of_a_hundred_blades.effect.1", "seal_of_a_hundred_blades.effect.2");
 
         ArtifactTooltip.blank(tooltip);
-        ArtifactTooltip.stat(tooltip, ACCENT, "RADIUS", ArtifactTooltip.blocks(BladeSealStats.RADIUS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "DURATION", ArtifactTooltip.seconds(BladeSealStats.ACTIVE_TICKS));
-        ArtifactTooltip.stat(tooltip, ACCENT, "COUNT", Component.literal(Integer.toString(BladeSealStats.MAX_BLADES)));
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RADIUS, "stat.radius", ArtifactTooltip.blocks(BladeSealStats.RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.DURATION, "stat.duration", ArtifactTooltip.seconds(BladeSealStats.ACTIVE_TICKS));
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.COUNT, "stat.blades", Component.literal(Integer.toString(BladeSealStats.MAX_BLADES)));
         ArtifactTooltip.cooldownStat(tooltip, ACCENT, BladeSealStats.COOLDOWN_TICKS);
 
         ArtifactTooltip.recharging(tooltip, stack, BladeSealStats.COOLDOWN_TICKS);

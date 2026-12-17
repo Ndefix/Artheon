@@ -1,10 +1,7 @@
 package com.ndefix.artheon.item;
 
 import com.ndefix.artheon.Constants;
-import com.ndefix.artheon.artifact.ArtifactActivation;
-import com.ndefix.artheon.artifact.ArtifactCooldown;
-import com.ndefix.artheon.artifact.ArtifactTooltip;
-import com.ndefix.artheon.artifact.SlotActivatable;
+import com.ndefix.artheon.artifact.*;
 import com.ndefix.artheon.storm.StormcallerSpawner;
 import com.ndefix.artheon.storm.StormcallerStats;
 import com.ndefix.artheon.teleport.AnchorEffects;
@@ -101,12 +98,12 @@ public class StormcallersSigilItem extends Item implements SlotActivatable {
         ArtifactTooltip.effect(tooltip, ACCENT, "stormcallers_sigil.effect.1", "stormcallers_sigil.effect.2");
 
         ArtifactTooltip.blank(tooltip);
-        ArtifactTooltip.stat(tooltip, ACCENT, "DAMAGE",
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.DAMAGE, "stat.damage",
                 Component.literal(Integer.toString(Math.round(StormcallerStats.BASE_DAMAGE))));
-        ArtifactTooltip.stat(tooltip, ACCENT, "COUNT",
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.COUNT, "stat.targets",
                 Component.literal(Integer.toString(StormcallerStats.MAX_TARGETS)));
-        ArtifactTooltip.stat(tooltip, ACCENT, "RANGE", ArtifactTooltip.blocks(StormcallerStats.TARGET_RANGE));
-        ArtifactTooltip.stat(tooltip, ACCENT, "BOLT", ArtifactTooltip.blocks(StormcallerStats.CHAIN_RADIUS));
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RANGE, "stat.range", ArtifactTooltip.blocks(StormcallerStats.TARGET_RANGE));
+        ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.BOLT, "stat.chain_range", ArtifactTooltip.blocks(StormcallerStats.CHAIN_RADIUS));
         ArtifactTooltip.cooldownStat(tooltip, ACCENT, StormcallerStats.COOLDOWN_TICKS);
 
         ArtifactTooltip.recharging(tooltip, stack, StormcallerStats.COOLDOWN_TICKS);

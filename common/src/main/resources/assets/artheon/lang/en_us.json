@@ -9,9 +9,15 @@
   "tooltip.artheon.unit.blocks": "%s blocks",
   "tooltip.artheon.unit.seconds": "%s s",
   "tooltip.artheon.stat.radius": "Radius: %s",
-  "tooltip.artheon.stat.wave_radius": "Wave radius: %s",
+  "tooltip.artheon.stat.wave_radius": "Shockwave radius: %s",
   "tooltip.artheon.stat.duration": "Duration: %s",
   "tooltip.artheon.stat.blades": "Blades: %s",
+  "tooltip.artheon.stat.damage": "Damage: %s",
+  "tooltip.artheon.stat.targets": "Max targets: %s",
+  "tooltip.artheon.stat.range": "Range: %s",
+  "tooltip.artheon.stat.chain_range": "Chain range: %s",
+  "tooltip.artheon.stat.position": "Position: %s",
+  "tooltip.artheon.stat.dimension": "Dimension: %s",
   "tooltip.artheon.stat.cooldown": "Cooldown: %s",
 
   "tooltip.artheon.wayfarers_anchor.description.1": "Press [%s] to save your position.",
@@ -24,6 +30,7 @@
   "message.artheon.wayfarers_anchor.use_slot_hint": "Put the anchor in the artifact slot and press %s",
   "key.artheon.activate_artifact": "Use artifact",
   "key.categories.artheon": "Artheon",
+
 
   "message.artheon.wayfarers_anchor.saved": "Position saved: %s, %s, %s",
   "message.artheon.wayfarers_anchor.cleared": "Saved position cleared",
@@ -75,9 +82,12 @@
   "item.artheon.aegis_of_the_unbroken": "Aegis of the Unbroken",
   "entity.artheon.aegis_dome": "Aegis Dome",
 
-  "tooltip.artheon.aegis_of_the_unbroken.description": "Works only from the artifact slot. Press %s to raise a protective dome.",
   "tooltip.artheon.aegis_of_the_unbroken.effect": "Throws hostile mobs out, keeps them out and destroys their projectiles for 8 seconds. Players inside gain Resistance and Absorption",
   "tooltip.artheon.aegis_of_the_unbroken.cooldown": "Recharging: %s",
+
+  "tooltip.artheon.aegis_of_the_unbroken.description": "Press %s to raise a protective dome.",
+  "tooltip.artheon.aegis_of_the_unbroken.effect.1": "Repels hostile mobs and projectiles.",
+  "tooltip.artheon.aegis_of_the_unbroken.effect.2": "Allies inside: Resistance II, Absorption II.",
 
   "message.artheon.aegis_of_the_unbroken.use_slot_hint": "Put the aegis in the artifact slot and press %s",
   "message.artheon.aegis_of_the_unbroken.cooldown": "The aegis is recharging: %s",
@@ -89,10 +99,7 @@
   "entity.artheon.storm_arc": "Lightning Arc",
   "death.attack.artheon.stormcaller_lightning": "%1$s was struck down by a conjured storm",
 
-  "tooltip.artheon.stat.range": "Range: %s",
-  "tooltip.artheon.stat.chain_range": "Chain range: %s",
-  "tooltip.artheon.stat.targets": "Targets: %s",
-  "tooltip.artheon.stat.damage": "Damage: %s",
+
   "tooltip.artheon.stormcallers_sigil.description": "Press [%s] to strike the enemy you aim at.",
   "tooltip.artheon.stormcallers_sigil.effect.1": "Lightning jumps between nearby hostile mobs,",
   "tooltip.artheon.stormcallers_sigil.effect.2": "dealing less damage with every jump.",
