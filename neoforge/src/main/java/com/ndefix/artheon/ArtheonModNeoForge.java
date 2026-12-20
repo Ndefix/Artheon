@@ -3,6 +3,7 @@ package com.ndefix.artheon;
 import com.ndefix.artheon.altar.AltarMenu;
 import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
+import com.ndefix.artheon.network.ReleaseArtifactPayload;
 import com.ndefix.artheon.registry.ModRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
@@ -59,11 +60,17 @@ public class ArtheonModNeoForge {
     private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
 
         // The argument is the network protocol version. Increase it when the packet format changes.
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar("2");
         registrar.playToServer(ActivateArtifactPayload.TYPE, ActivateArtifactPayload.STREAM_CODEC,
                 (payload, context) -> {
                     if (context.player() instanceof ServerPlayer player) {
                         ArtifactActivation.handle(player);
+                    }
+                });
+        registrar.playToServer(ReleaseArtifactPayload.TYPE, ReleaseArtifactPayload.STREAM_CODEC,
+                (payload, context) -> {
+                    if (context.player() instanceof ServerPlayer player) {
+                        ArtifactActivation.handleRelease(player, payload.cancelled());
                     }
                 });
     }

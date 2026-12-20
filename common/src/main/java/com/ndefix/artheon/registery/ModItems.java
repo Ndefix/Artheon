@@ -25,6 +25,9 @@ public final class ModItems {
     public static final Item STORMCALLERS_SIGIL = new StormcallersSigilItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
+    public static final Item ARC_OF_THE_DAWN = new ArcOfTheDawnItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
     public static final Item ASCENSION_ALTAR = new BlockItem(ModBlocks.ASCENSION_ALTAR,
             new Item.Properties().rarity(Rarity.RARE));
 

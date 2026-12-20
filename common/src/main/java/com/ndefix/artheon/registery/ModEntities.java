@@ -7,6 +7,8 @@ import com.ndefix.artheon.singularity.SingularityEntity;
 import com.ndefix.artheon.storm.StormArcEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import com.ndefix.artheon.dawn.DawnArrowEntity;
+import com.ndefix.artheon.dawn.DawnBowEntity;
 
 public final class ModEntities {
 
@@ -64,6 +66,28 @@ public final class ModEntities {
             .clientTrackingRange(8)
             .updateInterval(20)
             .build("storm_arc");
+
+    /** The bow of light of the Arc of the Dawn. Follows its owner, so it is synchronized more often. */
+    public static final EntityType<DawnBowEntity> DAWN_BOW = EntityType.Builder
+            .<DawnBowEntity>of(DawnBowEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(10)
+            .updateInterval(2)
+            .build("dawn_bow");
+
+    /** One arrow of light. Motion is simulated on both sides, so a low update interval is enough. */
+    public static final EntityType<DawnArrowEntity> DAWN_ARROW = EntityType.Builder
+            .<DawnArrowEntity>of(DawnArrowEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(10)
+            .updateInterval(20)
+            .build("dawn_arrow");
 
     private ModEntities() {
     }

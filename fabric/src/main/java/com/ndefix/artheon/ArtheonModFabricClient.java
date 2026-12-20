@@ -16,6 +16,8 @@ import com.ndefix.artheon.artifact.ArtifactBanner;
 import com.ndefix.artheon.client.ArtifactBannerTooltip;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.minecraft.client.gui.screens.MenuScreens;
+import com.ndefix.artheon.network.ReleaseArtifactPayload;
+
 
 public class ArtheonModFabricClient implements ClientModInitializer {
 
@@ -27,6 +29,8 @@ public class ArtheonModFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.FALLING_BLADE, FallingBladeRenderer::new);
         EntityRendererRegistry.register(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
         EntityRendererRegistry.register(ModEntities.STORM_ARC, StormArcRenderer::new);
+        EntityRendererRegistry.register(ModEntities.DAWN_BOW, DawnBowRenderer::new);
+        EntityRendererRegistry.register(ModEntities.DAWN_ARROW, DawnArrowRenderer::new);
         KeyBindingHelper.registerKeyBinding(ArtifactKeyMappings.ACTIVATE);
 
         // Explicit generics: the compiler cannot infer them for this method.
@@ -38,6 +42,10 @@ public class ArtheonModFabricClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             if (ArtifactKeyMappings.pollActivation(minecraft)) {
                 ClientPlayNetworking.send(ActivateArtifactPayload.INSTANCE);
+            }
+            ReleaseArtifactPayload release = ArtifactKeyMappings.pollRelease(minecraft);
+            if (release != null) {
+                ClientPlayNetworking.send(release);
             }
         });
     }

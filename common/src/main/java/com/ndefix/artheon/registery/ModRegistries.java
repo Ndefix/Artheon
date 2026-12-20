@@ -46,6 +46,7 @@ public final class ModRegistries {
         register.accept(Constants.id("aegis_of_the_unbroken"), com.ndefix.artheon.registry.ModItems.AEGIS_OF_THE_UNBROKEN);
         register.accept(Constants.id("stormcallers_sigil"), com.ndefix.artheon.registry.ModItems.STORMCALLERS_SIGIL);
         register.accept(Constants.id("ascension_altar"), com.ndefix.artheon.registry.ModItems.ASCENSION_ALTAR);
+        register.accept(Constants.id("arc_of_the_dawn"), com.ndefix.artheon.registry.ModItems.ARC_OF_THE_DAWN);
     }
 
     public static void registerEntityTypes(BiConsumer<ResourceLocation, EntityType<?>> register) {
@@ -54,6 +55,8 @@ public final class ModRegistries {
         register.accept(Constants.id("falling_blade"), com.ndefix.artheon.registry.ModEntities.FALLING_BLADE);
         register.accept(Constants.id("aegis_dome"), com.ndefix.artheon.registry.ModEntities.AEGIS_DOME);
         register.accept(Constants.id("storm_arc"), com.ndefix.artheon.registry.ModEntities.STORM_ARC);
+        register.accept(Constants.id("dawn_bow"), com.ndefix.artheon.registry.ModEntities.DAWN_BOW);
+        register.accept(Constants.id("dawn_arrow"), com.ndefix.artheon.registry.ModEntities.DAWN_ARROW);
     }
 
     public static void registerCreativeTabs(Supplier<CreativeModeTab.Builder> loaderBuilder,

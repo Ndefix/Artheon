@@ -4,6 +4,7 @@ import com.ndefix.artheon.client.ArtifactKeyMappings;
 import com.ndefix.artheon.client.render.*;
 import com.ndefix.artheon.client.screen.AltarScreen;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
+import com.ndefix.artheon.network.ReleaseArtifactPayload;
 import com.ndefix.artheon.registry.ModEntities;
 import com.ndefix.artheon.registry.ModMenus;
 import net.minecraft.client.Minecraft;
@@ -33,8 +34,13 @@ final class ArtheonModNeoForgeClient {
     }
 
     private static void onClientTick(ClientTickEvent.Post event) {
-        if (ArtifactKeyMappings.pollActivation(Minecraft.getInstance())) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (ArtifactKeyMappings.pollActivation(minecraft)) {
             PacketDistributor.sendToServer(ActivateArtifactPayload.INSTANCE);
+        }
+        ReleaseArtifactPayload release = ArtifactKeyMappings.pollRelease(minecraft);
+        if (release != null) {
+            PacketDistributor.sendToServer(release);
         }
     }
 
@@ -44,6 +50,8 @@ final class ArtheonModNeoForgeClient {
         event.registerEntityRenderer(ModEntities.FALLING_BLADE, FallingBladeRenderer::new);
         event.registerEntityRenderer(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
         event.registerEntityRenderer(ModEntities.STORM_ARC, StormArcRenderer::new);
+        event.registerEntityRenderer(ModEntities.DAWN_BOW, DawnBowRenderer::new);
+        event.registerEntityRenderer(ModEntities.DAWN_ARROW, DawnArrowRenderer::new);
     }
 
     private static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {

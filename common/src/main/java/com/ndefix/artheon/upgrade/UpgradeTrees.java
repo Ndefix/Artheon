@@ -20,6 +20,7 @@ public final class UpgradeTrees {
         register(ModItems.AEGIS_OF_THE_UNBROKEN, recharge(),
                 UpgradeBranch.of("bulwark", UpgradeStat.ABSORPTION, 1.0, Items.SHIELD, 4, 6, 9));
         register(ModItems.STORMCALLERS_SIGIL, recharge(), overcharge(Items.LIGHTNING_ROD));
+        register(ModItems.ARC_OF_THE_DAWN, recharge(), overcharge(Items.SPECTRAL_ARROW));
     }
 
     private UpgradeTrees() {

@@ -132,5 +132,23 @@
   "message.artheon.stormcallers_sigil.fail.not_loaded": "The area you are aiming at is not loaded",
   "message.artheon.stormcallers_sigil.fail.no_target": "No hostile mob in your line of sight",
 
+  "item.artheon.arc_of_the_dawn": "Arc of the Dawn",
+  "entity.artheon.dawn_bow": "Dawn Bow",
+  "entity.artheon.dawn_arrow": "Arrow of Light",
+  "death.attack.artheon.dawn_arc": "%1$s was pierced by an arrow of light",
+
+  "tooltip.artheon.stat.charge": "Full charge: %s",
+  "tooltip.artheon.stat.pierce": "Pierces up to %s mobs",
+
+  "tooltip.artheon.arc_of_the_dawn.description": "Hold [%s] to draw a bow of light.",
+  "tooltip.artheon.arc_of_the_dawn.effect.1": "The longer you hold, the bigger and stronger",
+  "tooltip.artheon.arc_of_the_dawn.effect.2": "the arrow. Release to shoot; it pierces mobs.",
+
+  "message.artheon.arc_of_the_dawn.use_slot_hint": "Put the arc in the artifact slot and hold %s",
+  "message.artheon.arc_of_the_dawn.cooldown": "The arc is recharging: %s",
+  "message.artheon.arc_of_the_dawn.fail.not_loaded": "The area around you is not loaded",
+  "message.artheon.arc_of_the_dawn.fail.already_active": "Your arc is already drawn",
+  "message.artheon.arc_of_the_dawn.fail.too_many": "Too many arcs in this world",
+
   "itemGroup.artheon.main": "Artheon"
 }

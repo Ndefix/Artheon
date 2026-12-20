@@ -33,6 +33,10 @@ public final class ModTags {
     public static final TagKey<EntityType<?>> STORMCALLER_IMMUNE =
             TagKey.create(Registries.ENTITY_TYPE, Constants.id("stormcaller_immune"));
 
+    /** Entities the Arc of the Dawn never hits (bosses). Extendable by datapacks. */
+    public static final TagKey<EntityType<?>> DAWN_ARC_IMMUNE =
+            TagKey.create(Registries.ENTITY_TYPE, Constants.id("dawn_arc_immune"));
+
     private ModTags() {
     }
 }

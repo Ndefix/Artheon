@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ES",
+    "NKS",
+    " ES"
+  ],
+  "key": {
+    "E": { "item": "minecraft:end_rod" },
+    "S": { "item": "minecraft:string" },
+    "N": { "item": "minecraft:netherite_ingot" },
+    "K": { "item": "artheon:relic_core" }
+  },
+  "result": { "id": "artheon:arc_of_the_dawn", "count": 1 }
+}
