@@ -2,6 +2,7 @@
 package com.ndefix.artheon.registry;
 
 import com.ndefix.artheon.Constants;
+import com.ndefix.artheon.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -15,14 +16,15 @@ public final class ModCreativeTabs {
     public static CreativeModeTab build(CreativeModeTab.Builder builder) {
         return builder
                 .title(Component.translatable("itemGroup." + Constants.MOD_ID + ".main"))
-                .icon(() -> new ItemStack(com.ndefix.artheon.registry.ModItems.RELIC_CORE))
+                .icon(() -> new ItemStack(ModItems.RELIC_CORE))
                 .displayItems((parameters, output) -> {
-                    output.accept(com.ndefix.artheon.registry.ModItems.RELIC_CORE);
-                    output.accept(com.ndefix.artheon.registry.ModItems.WAYFARERS_ANCHOR);
-                    output.accept(com.ndefix.artheon.registry.ModItems.HEART_OF_SINGULARITY);
-                    output.accept(com.ndefix.artheon.registry.ModItems.SEAL_OF_A_HUNDRED_BLADES);
-                    output.accept(com.ndefix.artheon.registry.ModItems.AEGIS_OF_THE_UNBROKEN);
-                    output.accept(com.ndefix.artheon.registry.ModItems.STORMCALLERS_SIGIL);
+                    output.accept(ModItems.RELIC_CORE);
+                    output.accept(ModItems.WAYFARERS_ANCHOR);
+                    output.accept(ModItems.HEART_OF_SINGULARITY);
+                    output.accept(ModItems.SEAL_OF_A_HUNDRED_BLADES);
+                    output.accept(ModItems.AEGIS_OF_THE_UNBROKEN);
+                    output.accept(ModItems.STORMCALLERS_SIGIL);
+                    output.accept(com.ndefix.artheon.registry.ModItems.ASCENSION_ALTAR);
                 })
 
                 .build();

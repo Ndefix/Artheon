@@ -1,6 +1,7 @@
 package com.ndefix.artheon.registry;
 
 import com.ndefix.artheon.item.*;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
@@ -23,6 +24,9 @@ public final class ModItems {
 
     public static final Item STORMCALLERS_SIGIL = new StormcallersSigilItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
+    public static final Item ASCENSION_ALTAR = new BlockItem(ModBlocks.ASCENSION_ALTAR,
+            new Item.Properties().rarity(Rarity.RARE));
 
     private ModItems() {
     }

@@ -1,5 +1,7 @@
 package com.ndefix.artheon.seal;
 
+import com.ndefix.artheon.registry.ModItems;
+import com.ndefix.artheon.upgrade.UpgradeEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -68,10 +70,11 @@ public class FallingBladeEntity extends Entity {
         double z = this.getZ();
 
         DamageSource damage = BladeSealDamage.create(level, this, owner);
+        float amount = BladeSealStats.BLADE_DAMAGE * UpgradeEffects.damageMultiplier(owner, ModItems.SEAL_OF_A_HUNDRED_BLADES);
         AABB box = new AABB(x - BladeSealStats.HIT_RADIUS, y - BladeSealStats.HIT_HALF_HEIGHT, z - BladeSealStats.HIT_RADIUS,
                 x + BladeSealStats.HIT_RADIUS, y + BladeSealStats.HIT_HALF_HEIGHT, z + BladeSealStats.HIT_RADIUS);
         for (Mob mob : level.getEntitiesOfClass(Mob.class, box, BladeSealTargeting::isHostile)) {
-            mob.hurt(damage, BladeSealStats.BLADE_DAMAGE);
+            mob.hurt(damage, amount);
         }
 
         level.sendParticles(ParticleTypes.CRIT, x, y, z, 6, 0.2, 0.3, 0.2, 0.25);

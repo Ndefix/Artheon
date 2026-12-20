@@ -4,58 +4,12 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
-/** Procedural geometry for the singularity. The sphere's unit vertices are computed once. */
+/** Procedural flat ring geometry (used by the Stormcaller's Sigil impact effect). */
 final class SingularityMesh {
 
-    private static final int LAT = 10;
-    private static final int LON = 16;
     private static final int RING_SEGMENTS = 40;
 
-    private static final float[] SX = new float[(LAT + 1) * (LON + 1)];
-    private static final float[] SY = new float[(LAT + 1) * (LON + 1)];
-    private static final float[] SZ = new float[(LAT + 1) * (LON + 1)];
-
-    static {
-        for (int i = 0; i <= LAT; i++) {
-            float phi = (float) Math.PI * i / LAT;
-            float y = Mth.cos(phi);
-            float ringRadius = Mth.sin(phi);
-            for (int j = 0; j <= LON; j++) {
-                float theta = (float) (Math.PI * 2.0) * j / LON;
-                int index = i * (LON + 1) + j;
-                SX[index] = ringRadius * Mth.cos(theta);
-                SY[index] = y;
-                SZ[index] = ringRadius * Mth.sin(theta);
-            }
-        }
-    }
-
     private SingularityMesh() {
-    }
-
-    static void sphere(VertexConsumer vc, Matrix4f m, float radius, int r, int g, int b, int a, boolean doubleSided) {
-        for (int i = 0; i < LAT; i++) {
-            for (int j = 0; j < LON; j++) {
-                int i0 = i * (LON + 1) + j;
-                int i1 = i0 + 1;
-                int i2 = (i + 1) * (LON + 1) + j + 1;
-                int i3 = (i + 1) * (LON + 1) + j;
-                sphereVertex(vc, m, radius, i0, r, g, b, a);
-                sphereVertex(vc, m, radius, i3, r, g, b, a);
-                sphereVertex(vc, m, radius, i2, r, g, b, a);
-                sphereVertex(vc, m, radius, i1, r, g, b, a);
-                if (doubleSided) {
-                    sphereVertex(vc, m, radius, i0, r, g, b, a);
-                    sphereVertex(vc, m, radius, i1, r, g, b, a);
-                    sphereVertex(vc, m, radius, i2, r, g, b, a);
-                    sphereVertex(vc, m, radius, i3, r, g, b, a);
-                }
-            }
-        }
-    }
-
-    private static void sphereVertex(VertexConsumer vc, Matrix4f m, float radius, int index, int r, int g, int b, int a) {
-        vc.addVertex(m, SX[index] * radius, SY[index] * radius, SZ[index] * radius).setColor(r, g, b, a);
     }
 
     /**

@@ -1,11 +1,14 @@
 package com.ndefix.artheon.registry;
 
 import com.ndefix.artheon.Constants;
+import com.ndefix.artheon.altar.AltarMenu;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
@@ -19,9 +22,20 @@ public final class ModRegistries {
     private ModRegistries() {
     }
 
+    public static void registerBlocks(BiConsumer<ResourceLocation, Block> register) {
+        register.accept(Constants.id("ascension_altar"), ModBlocks.ASCENSION_ALTAR);
+    }
+
+    /** The loader creates the MenuType (its constructor is not accessible from common) and passes it here. */
+    public static void registerMenuTypes(MenuType<AltarMenu> altar, BiConsumer<ResourceLocation, MenuType<?>> register) {
+        ModMenus.bindAltar(altar);
+        register.accept(Constants.id("ascension_altar"), altar);
+    }
+
     public static void registerDataComponents(BiConsumer<ResourceLocation, DataComponentType<?>> register) {
         register.accept(Constants.id("anchor_location"), com.ndefix.artheon.registry.ModDataComponents.ANCHOR_LOCATION);
         register.accept(Constants.id("ready_at_tick"), com.ndefix.artheon.registry.ModDataComponents.READY_AT_TICK);
+        register.accept(Constants.id("artifact_upgrades"), com.ndefix.artheon.registry.ModDataComponents.ARTIFACT_UPGRADES);
     }
 
     public static void registerItems(BiConsumer<ResourceLocation, Item> register) {
@@ -31,6 +45,7 @@ public final class ModRegistries {
         register.accept(Constants.id("seal_of_a_hundred_blades"), com.ndefix.artheon.registry.ModItems.SEAL_OF_A_HUNDRED_BLADES);
         register.accept(Constants.id("aegis_of_the_unbroken"), com.ndefix.artheon.registry.ModItems.AEGIS_OF_THE_UNBROKEN);
         register.accept(Constants.id("stormcallers_sigil"), com.ndefix.artheon.registry.ModItems.STORMCALLERS_SIGIL);
+        register.accept(Constants.id("ascension_altar"), com.ndefix.artheon.registry.ModItems.ASCENSION_ALTAR);
     }
 
     public static void registerEntityTypes(BiConsumer<ResourceLocation, EntityType<?>> register) {

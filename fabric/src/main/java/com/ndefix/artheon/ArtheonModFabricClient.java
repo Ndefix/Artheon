@@ -1,9 +1,12 @@
 package com.ndefix.artheon;
 
+import com.ndefix.artheon.altar.AltarMenu;
 import com.ndefix.artheon.client.ArtifactKeyMappings;
 import com.ndefix.artheon.client.render.*;
+import com.ndefix.artheon.client.screen.AltarScreen;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
 import com.ndefix.artheon.registry.ModEntities;
+import com.ndefix.artheon.registry.ModMenus;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -12,6 +15,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import com.ndefix.artheon.artifact.ArtifactBanner;
 import com.ndefix.artheon.client.ArtifactBannerTooltip;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
+import net.minecraft.client.gui.screens.MenuScreens;
 
 public class ArtheonModFabricClient implements ClientModInitializer {
 
@@ -24,6 +28,9 @@ public class ArtheonModFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.AEGIS_DOME, AegisDomeRenderer::new);
         EntityRendererRegistry.register(ModEntities.STORM_ARC, StormArcRenderer::new);
         KeyBindingHelper.registerKeyBinding(ArtifactKeyMappings.ACTIVATE);
+
+        // Explicit generics: the compiler cannot infer them for this method.
+        MenuScreens.<AltarMenu, AltarScreen>register(ModMenus.altar(), AltarScreen::new);
 
         TooltipComponentCallback.EVENT.register(data ->
                 data instanceof ArtifactBanner banner ? new ArtifactBannerTooltip(banner) : null);

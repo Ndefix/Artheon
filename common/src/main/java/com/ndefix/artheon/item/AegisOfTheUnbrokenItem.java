@@ -105,8 +105,9 @@ public class AegisOfTheUnbrokenItem extends Item implements SlotActivatable {
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RADIUS, "stat.radius", ArtifactTooltip.blocks(AegisStats.RADIUS));
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.DURATION, "stat.duration",
                 ArtifactTooltip.seconds(AegisStats.APPEAR_TICKS + AegisStats.ACTIVE_TICKS));
-        ArtifactTooltip.cooldownStat(tooltip, ACCENT, AegisStats.COOLDOWN_TICKS);
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, stack, AegisStats.COOLDOWN_TICKS);
 
+        ArtifactTooltip.upgrades(tooltip, ACCENT, stack);
         ArtifactTooltip.recharging(tooltip, stack, AegisStats.COOLDOWN_TICKS);
     }
 }

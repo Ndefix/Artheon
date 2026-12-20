@@ -1,11 +1,7 @@
 package com.ndefix.artheon.item;
 
 import com.ndefix.artheon.Constants;
-import com.ndefix.artheon.artifact.ArtifactActivation;
-import com.ndefix.artheon.artifact.ArtifactTooltip;
-import com.ndefix.artheon.artifact.SlotActivatable;
-import com.ndefix.artheon.artifact.TooltipIcon;
-import com.ndefix.artheon.client.ClientLevelAccess;
+import com.ndefix.artheon.artifact.*;
 import com.ndefix.artheon.component.AnchorLocation;
 import com.ndefix.artheon.registry.ModDataComponents;
 import com.ndefix.artheon.teleport.AnchorEffects;
@@ -28,9 +24,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import java.util.Optional;
+import com.ndefix.artheon.artifact.ArtifactCooldown;
 
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Wayfarer's Anchor. Works only from the artifact slot: press the activation key to save a position,
@@ -63,11 +59,10 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
     public boolean activateFromSlot(ServerLevel level, ServerPlayer player, ItemStack stack) {
         long now = level.getGameTime();
 
-        int remaining = getRemainingCooldownTicks(stack, now);
+        int remaining = ArtifactCooldown.remaining(stack, now, COOLDOWN_TICKS);
         if (remaining > 0) {
-            // The vanilla overlay is lost on relog; restore it from the persistent value.
-            player.getCooldowns().addCooldown(this, remaining);
-            deny(level, player, Component.translatable(MESSAGE + "cooldown", formatDuration(remaining)));
+            ArtifactCooldown.restoreOverlay(player, this, remaining);
+            deny(level, player, Component.translatable(MESSAGE + "cooldown", ArtifactCooldown.format(remaining)));
             return true;
         }
 
@@ -109,6 +104,8 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
         player.displayClientMessage(Component.translatable(MESSAGE + "cleared").withStyle(ChatFormatting.GRAY), true);
     }
 
+
+
     private void teleportToSaved(ServerLevel level, ServerPlayer player, ItemStack stack, AnchorLocation saved, long now) {
         if (!saved.dimension().equals(level.dimension())) {
             deny(level, player, Component.translatable(MESSAGE + "fail.wrong_dimension", dimensionName(saved.dimension())));
@@ -133,8 +130,7 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
 
         // Cooldown is applied only after a successful teleport.
         stack.remove(ModDataComponents.ANCHOR_LOCATION);
-        stack.set(ModDataComponents.READY_AT_TICK, now + COOLDOWN_TICKS);
-        player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+        ArtifactCooldown.start(player, this, stack, now, COOLDOWN_TICKS);
     }
 
     private static void deny(ServerLevel level, ServerPlayer player, MutableComponent message) {
@@ -143,21 +139,9 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
     }
 
     /** Remaining cooldown in ticks, 0 if ready. Values further in the future than one full cooldown are treated as stale. */
-    public static int getRemainingCooldownTicks(ItemStack stack, long now) {
-        Long readyAt = stack.get(ModDataComponents.READY_AT_TICK);
-        if (readyAt == null) {
-            return 0;
-        }
-        long remaining = readyAt - now;
-        if (remaining <= 0 || remaining > COOLDOWN_TICKS) {
-            return 0;
-        }
-        return (int) remaining;
-    }
 
-    private static String formatDuration(int ticks) {
-        int seconds = (ticks + 19) / 20;
-        return String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);
+    public static int getRemainingCooldownTicks(ItemStack stack, long now) {
+        return ArtifactCooldown.remaining(stack, now, COOLDOWN_TICKS);
     }
 
     private static Component dimensionName(ResourceKey<Level> dimension) {
@@ -204,8 +188,9 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
         }
 
         ArtifactTooltip.blank(tooltip);
-        ArtifactTooltip.cooldownStat(tooltip, ACCENT, COOLDOWN_TICKS);
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, stack, COOLDOWN_TICKS);
 
+        ArtifactTooltip.upgrades(tooltip, ACCENT, stack);
         ArtifactTooltip.recharging(tooltip, stack, COOLDOWN_TICKS);
     }
 }

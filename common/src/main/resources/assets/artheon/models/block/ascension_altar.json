@@ -1,0 +1,262 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "artheon:block/ascension_altar",
+		"particle": "artheon:block/ascension_altar"
+	},
+	"elements": [
+		{
+			"name": "base",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 4, 0.5], "texture": "#0", "cullface": "north"},
+				"east": {"uv": [0, 1, 4, 1.5], "texture": "#0", "cullface": "east"},
+				"south": {"uv": [0, 0.5, 4, 1], "texture": "#0", "cullface": "south"},
+				"west": {"uv": [0, 1.5, 4, 2], "texture": "#0", "cullface": "west"},
+				"up": {"uv": [4, 0, 8, 4], "texture": "#0"},
+				"down": {"uv": [4, 4, 8, 8], "texture": "#0", "cullface": "down"}
+			}
+		},
+		{
+			"name": "step",
+			"from": [1, 2, 1],
+			"to": [15, 4, 15],
+			"faces": {
+				"north": {"uv": [0, 2, 3.5, 2.5], "texture": "#0"},
+				"east": {"uv": [0, 3, 3.5, 3.5], "texture": "#0"},
+				"south": {"uv": [0, 2.5, 3.5, 3], "texture": "#0"},
+				"west": {"uv": [0, 3.5, 3.5, 4], "texture": "#0"},
+				"up": {"uv": [4, 0, 7.5, 3.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "gold_trim_low",
+			"from": [2, 4, 2],
+			"to": [14, 5, 14],
+			"faces": {
+				"north": {"uv": [8, 0, 11, 0.25], "texture": "#0"},
+				"east": {"uv": [8, 0.5, 11, 0.75], "texture": "#0"},
+				"south": {"uv": [8, 0.25, 11, 0.5], "texture": "#0"},
+				"west": {"uv": [8, 0.75, 11, 1], "texture": "#0"},
+				"up": {"uv": [8, 1, 11, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "core",
+			"from": [5, 5, 5],
+			"to": [11, 10, 11],
+			"faces": {
+				"north": {"uv": [8, 4, 9.5, 5.25], "texture": "#0"},
+				"east": {"uv": [11, 4, 12.5, 5.25], "texture": "#0"},
+				"south": {"uv": [9.5, 4, 11, 5.25], "texture": "#0"},
+				"west": {"uv": [12.5, 4, 14, 5.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "pillar_nw",
+			"from": [2, 5, 2],
+			"to": [4, 9, 4],
+			"faces": {
+				"north": {"uv": [0, 4, 0.5, 5], "texture": "#0"},
+				"east": {"uv": [0, 4, 0.5, 5], "texture": "#0"},
+				"south": {"uv": [0, 4, 0.5, 5], "texture": "#0"},
+				"west": {"uv": [0, 4, 0.5, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "pillar_ne",
+			"from": [12, 5, 2],
+			"to": [14, 9, 4],
+			"faces": {
+				"north": {"uv": [0.5, 4, 1, 5], "texture": "#0"},
+				"east": {"uv": [0.5, 4, 1, 5], "texture": "#0"},
+				"south": {"uv": [0.5, 4, 1, 5], "texture": "#0"},
+				"west": {"uv": [0.5, 4, 1, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "pillar_sw",
+			"from": [2, 5, 12],
+			"to": [4, 9, 14],
+			"faces": {
+				"north": {"uv": [1, 4, 1.5, 5], "texture": "#0"},
+				"east": {"uv": [1, 4, 1.5, 5], "texture": "#0"},
+				"south": {"uv": [1, 4, 1.5, 5], "texture": "#0"},
+				"west": {"uv": [1, 4, 1.5, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "pillar_se",
+			"from": [12, 5, 12],
+			"to": [14, 9, 14],
+			"faces": {
+				"north": {"uv": [1.5, 4, 2, 5], "texture": "#0"},
+				"east": {"uv": [1.5, 4, 2, 5], "texture": "#0"},
+				"south": {"uv": [1.5, 4, 2, 5], "texture": "#0"},
+				"west": {"uv": [1.5, 4, 2, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cap_nw",
+			"from": [1.5, 9, 1.5],
+			"to": [4.5, 10, 4.5],
+			"faces": {
+				"north": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"east": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"south": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"west": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"down": {"uv": [11.75, 0.25, 12.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cap_ne",
+			"from": [11.5, 9, 1.5],
+			"to": [14.5, 10, 4.5],
+			"faces": {
+				"north": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"east": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"south": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"west": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"down": {"uv": [11.75, 0.25, 12.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cap_sw",
+			"from": [1.5, 9, 11.5],
+			"to": [4.5, 10, 14.5],
+			"faces": {
+				"north": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"east": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"south": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"west": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"down": {"uv": [11.75, 0.25, 12.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cap_se",
+			"from": [11.5, 9, 11.5],
+			"to": [14.5, 10, 14.5],
+			"faces": {
+				"north": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"east": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"south": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"west": {"uv": [11, 0, 11.75, 0.25], "texture": "#0"},
+				"down": {"uv": [11.75, 0.25, 12.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "gold_trim_up",
+			"from": [1, 10, 1],
+			"to": [15, 11, 15],
+			"faces": {
+				"north": {"uv": [8, 3.25, 11.5, 3.5], "texture": "#0"},
+				"east": {"uv": [8, 3.75, 11.5, 4], "texture": "#0"},
+				"south": {"uv": [8, 3.5, 11.5, 3.75], "texture": "#0"},
+				"west": {"uv": [12, 0, 15.5, 0.25], "texture": "#0"},
+				"down": {"uv": [12, 0.5, 15.5, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "plate",
+			"from": [1, 11, 1],
+			"to": [15, 13, 15],
+			"faces": {
+				"north": {"uv": [0, 5, 3.5, 5.5], "texture": "#0"},
+				"east": {"uv": [0, 6, 3.5, 6.5], "texture": "#0"},
+				"south": {"uv": [0, 5.5, 3.5, 6], "texture": "#0"},
+				"west": {"uv": [0, 6.5, 3.5, 7], "texture": "#0"},
+				"up": {"uv": [4, 0, 7.5, 3.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rim_n",
+			"from": [1, 13, 1],
+			"to": [15, 14, 2],
+			"faces": {
+				"north": {"uv": [8, 0, 11.5, 0.25], "texture": "#0"},
+				"east": {"uv": [8, 0.5, 8.25, 0.75], "texture": "#0"},
+				"south": {"uv": [8, 0.25, 11.5, 0.5], "texture": "#0"},
+				"west": {"uv": [8.25, 0.5, 8.5, 0.75], "texture": "#0"},
+				"up": {"uv": [8, 0.75, 11.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rim_s",
+			"from": [1, 13, 14],
+			"to": [15, 14, 15],
+			"faces": {
+				"north": {"uv": [8, 0, 11.5, 0.25], "texture": "#0"},
+				"east": {"uv": [8, 0.5, 8.25, 0.75], "texture": "#0"},
+				"south": {"uv": [8, 0.25, 11.5, 0.5], "texture": "#0"},
+				"west": {"uv": [8.25, 0.5, 8.5, 0.75], "texture": "#0"},
+				"up": {"uv": [8, 0.75, 11.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rim_w",
+			"from": [1, 13, 2],
+			"to": [2, 14, 14],
+			"faces": {
+				"north": {"uv": [8, 0.5, 8.25, 0.75], "texture": "#0"},
+				"east": {"uv": [8, 1, 11, 1.25], "texture": "#0"},
+				"south": {"uv": [8.25, 0.5, 8.5, 0.75], "texture": "#0"},
+				"west": {"uv": [8, 1.25, 11, 1.5], "texture": "#0"},
+				"up": {"uv": [8.5, 1, 8.75, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rim_e",
+			"from": [14, 13, 2],
+			"to": [15, 14, 14],
+			"faces": {
+				"north": {"uv": [8, 0.5, 8.25, 0.75], "texture": "#0"},
+				"east": {"uv": [8, 1, 11, 1.25], "texture": "#0"},
+				"south": {"uv": [8.25, 0.5, 8.5, 0.75], "texture": "#0"},
+				"west": {"uv": [8, 1.25, 11, 1.5], "texture": "#0"},
+				"up": {"uv": [8.5, 1, 8.75, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "sky_disc",
+			"from": [3, 13, 3],
+			"to": [13, 13.5, 13],
+			"faces": {
+				"north": {"uv": [8, 6.5, 10.5, 6.625], "texture": "#0"},
+				"east": {"uv": [8, 6.5, 10.5, 6.625], "texture": "#0"},
+				"south": {"uv": [8, 6.5, 10.5, 6.625], "texture": "#0"},
+				"west": {"uv": [8, 6.5, 10.5, 6.625], "texture": "#0"},
+				"up": {"uv": [0, 8, 8, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "crystal_low",
+			"from": [6.5, 13.5, 6.5],
+			"to": [9.5, 15, 9.5],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 13.5, 8]},
+			"faces": {
+				"north": {"uv": [8, 14, 8.75, 14.375], "texture": "#0"},
+				"east": {"uv": [8, 14, 8.75, 14.375], "texture": "#0"},
+				"south": {"uv": [8, 14, 8.75, 14.375], "texture": "#0"},
+				"west": {"uv": [8, 14, 8.75, 14.375], "texture": "#0"},
+				"up": {"uv": [10, 14, 10.75, 14.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "crystal_top",
+			"from": [7, 15, 7],
+			"to": [9, 16, 9],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 15, 8]},
+			"faces": {
+				"north": {"uv": [8, 9, 8.5, 9.25], "texture": "#0"},
+				"east": {"uv": [8, 9, 8.5, 9.25], "texture": "#0"},
+				"south": {"uv": [8, 9, 8.5, 9.25], "texture": "#0"},
+				"west": {"uv": [8, 9, 8.5, 9.25], "texture": "#0"},
+				"up": {"uv": [10, 9, 10.5, 9.5], "texture": "#0"}
+			}
+		}
+	]
+}

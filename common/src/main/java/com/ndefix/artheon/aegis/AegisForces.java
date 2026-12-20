@@ -1,6 +1,9 @@
 package com.ndefix.artheon.aegis;
 
+import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.singularity.SingularityTargeting;
+import com.ndefix.artheon.upgrade.UpgradeEffects;
+import com.ndefix.artheon.upgrade.UpgradeStat;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -148,16 +151,18 @@ public final class AegisForces {
     private void buffPlayers(ServerLevel level, ServerPlayer owner, Vec3 base, int age) {
         int activeEnd = AegisPhase.ACTIVE.startTick() + AegisStats.ACTIVE_TICKS;
         int remaining = Math.max(20, activeEnd - age);
+        int absorptionAmplifier = AegisStats.ABSORPTION_AMPLIFIER
+                + UpgradeEffects.bonusLevels(owner, ModItems.AEGIS_OF_THE_UNBROKEN, UpgradeStat.ABSORPTION);
 
         for (ServerPlayer player : level.players()) {
             if (!player.isAlive() || player.isSpectator() || !AegisTargeting.isInside(player, base)) {
                 continue;
             }
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, AegisStats.RESISTANCE_DURATION,
-                    AegisStats.RESISTANCE_AMPLIFIER, true, false, true), owner);
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, remaining,
+                    absorptionAmplifier, true, false, true), owner);
             if (absorbed.add(player.getUUID())) {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, remaining,
-                        AegisStats.ABSORPTION_AMPLIFIER, true, false, true), owner);
+                        absorptionAmplifier, true, false, true), owner);
             }
         }
     }

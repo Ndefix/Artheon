@@ -1,17 +1,17 @@
 package com.ndefix.artheon;
 
+import com.ndefix.artheon.altar.AltarMenu;
 import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
-import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.registry.ModRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -38,6 +38,12 @@ public class ArtheonModNeoForge {
 
         event.register(Registries.ENTITY_TYPE,
                 helper -> ModRegistries.registerEntityTypes((id, type) -> helper.register(id, type)));
+
+        event.register(Registries.BLOCK,
+                helper -> ModRegistries.registerBlocks((id, block) -> helper.register(id, block)));
+        event.register(Registries.MENU,
+                helper -> ModRegistries.registerMenuTypes(new MenuType<>(AltarMenu::new, FeatureFlags.DEFAULT_FLAGS),
+                        (id, type) -> helper.register(id, type)));
 
         event.register(Registries.DATA_COMPONENT_TYPE,
                 helper -> ModRegistries.registerDataComponents((id, type) -> helper.register(id, type)));

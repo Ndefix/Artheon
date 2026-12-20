@@ -19,6 +19,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import java.util.Optional;
+import com.ndefix.artheon.artifact.ArtifactCooldown;
 
 import java.util.List;
 
@@ -104,8 +105,9 @@ public class StormcallersSigilItem extends Item implements SlotActivatable {
                 Component.literal(Integer.toString(StormcallerStats.MAX_TARGETS)));
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RANGE, "stat.range", ArtifactTooltip.blocks(StormcallerStats.TARGET_RANGE));
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.BOLT, "stat.chain_range", ArtifactTooltip.blocks(StormcallerStats.CHAIN_RADIUS));
-        ArtifactTooltip.cooldownStat(tooltip, ACCENT, StormcallerStats.COOLDOWN_TICKS);
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, stack, StormcallerStats.COOLDOWN_TICKS);
 
+        ArtifactTooltip.upgrades(tooltip, ACCENT, stack);
         ArtifactTooltip.recharging(tooltip, stack, StormcallerStats.COOLDOWN_TICKS);
     }
 }

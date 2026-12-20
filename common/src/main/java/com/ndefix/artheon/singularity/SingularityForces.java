@@ -1,5 +1,7 @@
 package com.ndefix.artheon.singularity;
 
+import com.ndefix.artheon.registry.ModItems;
+import com.ndefix.artheon.upgrade.UpgradeEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -83,6 +85,7 @@ public final class SingularityForces {
         }
         Vec3 center = SingularityTargeting.centerOf(source);
         DamageSource damage = SingularityDamage.create(level, source, owner);
+        float amount = SingularityStats.PULSE_DAMAGE * UpgradeEffects.damageMultiplier(owner, ModItems.HEART_OF_SINGULARITY);
         double maxDistanceSqr = SingularityStats.RADIUS * SingularityStats.RADIUS * 1.44;
 
         for (Mob mob : mobs) {
@@ -94,7 +97,8 @@ public final class SingularityForces {
                     || !SingularityTargeting.hasLineOfSight(level, source, center, pos)) {
                 continue;
             }
-            mob.hurt(damage, SingularityStats.PULSE_DAMAGE);
+            mob.hurt(damage, amount);
+
             level.sendParticles(ParticleTypes.PORTAL, pos.x, pos.y, pos.z, 6, 0.3, 0.4, 0.3, 0.2);
         }
     }
@@ -112,6 +116,7 @@ public final class SingularityForces {
                 level.getEntitiesOfClass(Mob.class, box, mob -> SingularityTargeting.isValidMob(mob, center, radius)),
                 center, SingularityStats.MAX_MOBS);
         DamageSource damage = SingularityDamage.create(level, source, owner);
+        float amount = SingularityStats.WAVE_DAMAGE * UpgradeEffects.damageMultiplier(owner, ModItems.HEART_OF_SINGULARITY);
 
         for (Mob mob : targets) {
             Vec3 pos = SingularityTargeting.centerOf(mob);
@@ -122,8 +127,9 @@ public final class SingularityForces {
             double knockback = SingularityStats.WAVE_KNOCKBACK_MIN
                     + (SingularityStats.WAVE_KNOCKBACK_MAX - SingularityStats.WAVE_KNOCKBACK_MIN) * falloff;
 
-            mob.hurt(damage, SingularityStats.WAVE_DAMAGE);
+            mob.hurt(damage, amount);
             if (mob.isAlive()) {
+
                 // knockback() expects the direction towards the attacker and pushes away from it.
                 mob.knockback(knockback, center.x - pos.x, center.z - pos.z);
             }

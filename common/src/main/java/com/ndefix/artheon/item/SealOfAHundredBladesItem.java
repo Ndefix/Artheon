@@ -20,6 +20,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import java.util.Optional;
+import com.ndefix.artheon.artifact.ArtifactCooldown;
 
 import java.util.List;
 
@@ -102,8 +103,9 @@ public class SealOfAHundredBladesItem extends Item implements SlotActivatable {
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RADIUS, "stat.radius", ArtifactTooltip.blocks(BladeSealStats.RADIUS));
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.DURATION, "stat.duration", ArtifactTooltip.seconds(BladeSealStats.ACTIVE_TICKS));
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.COUNT, "stat.blades", Component.literal(Integer.toString(BladeSealStats.MAX_BLADES)));
-        ArtifactTooltip.cooldownStat(tooltip, ACCENT, BladeSealStats.COOLDOWN_TICKS);
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, stack, BladeSealStats.COOLDOWN_TICKS);
 
+        ArtifactTooltip.upgrades(tooltip, ACCENT, stack);
         ArtifactTooltip.recharging(tooltip, stack, BladeSealStats.COOLDOWN_TICKS);
     }
 }

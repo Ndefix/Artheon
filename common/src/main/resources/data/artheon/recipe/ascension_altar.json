@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ " R ", "GLG", "OOO" ],
+  "key": {
+    "R": { "item": "artheon:relic_core" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "L": { "item": "minecraft:lapis_block" },
+    "O": { "item": "minecraft:obsidian" }
+  },
+  "result": { "id": "artheon:ascension_altar", "count": 1 }
+}

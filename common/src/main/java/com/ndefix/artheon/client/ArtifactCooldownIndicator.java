@@ -87,8 +87,9 @@ public final class ArtifactCooldownIndicator {
             state.flashStart = -1L;
         }
 
-        int total = artifact.cooldownTicks();
-        float remaining = total > 0 ? ArtifactCooldown.remainingSmooth(stack, now, total) : 0.0F;
+        int baseTotal = artifact.cooldownTicks();
+        int total = ArtifactCooldown.effectiveTotal(stack, baseTotal);
+        float remaining = baseTotal > 0 ? ArtifactCooldown.remainingSmooth(stack, now, baseTotal) : 0.0F;
         Integer color = artifact.accent().getColor();
         int rgb = color != null ? color : 0xFFFFFF;
 

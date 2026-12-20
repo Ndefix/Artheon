@@ -2,12 +2,17 @@ package com.ndefix.artheon.artifact;
 
 import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.client.ClientLevelAccess;
+import com.ndefix.artheon.component.ArtifactUpgrades;
+import com.ndefix.artheon.registry.ModDataComponents;
+import com.ndefix.artheon.upgrade.UpgradeBranch;
+import com.ndefix.artheon.upgrade.UpgradeTrees;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import com.ndefix.artheon.artifact.ArtifactCooldown;
 
 import java.util.List;
 import java.util.Locale;
@@ -121,4 +126,35 @@ public final class ArtifactTooltip {
         }
         return String.format(Locale.ROOT, "%.1f", value);
     }
+
+    /** Cooldown line that shows the value after the stack's upgrades. */
+    public static void cooldownStat(List<Component> tooltip, ChatFormatting accent, ItemStack stack, int baseTicks) {
+        stat(tooltip, accent, TooltipIcon.COOLDOWN, "stat.cooldown",
+                Component.literal(ArtifactCooldown.format(ArtifactCooldown.effectiveTotal(stack, baseTicks))));
+    }
+
+    /** Lists the purchased upgrades; prints nothing when there are none. */
+    public static void upgrades(List<Component> tooltip, ChatFormatting accent, ItemStack stack) {
+        ArtifactUpgrades upgrades = stack.get(ModDataComponents.ARTIFACT_UPGRADES);
+        if (upgrades == null || upgrades.isEmpty()) {
+            return;
+        }
+        boolean header = false;
+        for (UpgradeBranch branch : UpgradeTrees.branchesOf(stack.getItem())) {
+            int level = Math.min(upgrades.level(branch.id()), branch.maxLevel());
+            if (level <= 0) {
+                continue;
+            }
+            if (!header) {
+                blank(tooltip);
+                tooltip.add(Component.translatable(PREFIX + "upgrades").withStyle(ChatFormatting.GOLD));
+                header = true;
+            }
+            tooltip.add(Component.literal(BULLET).withStyle(accent)
+                    .append(branch.name().withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal(" " + level + "/" + branch.maxLevel() + "  ").withStyle(ChatFormatting.WHITE))
+                    .append(branch.describe(level).withStyle(ChatFormatting.GREEN)));
+        }
+    }
+
 }

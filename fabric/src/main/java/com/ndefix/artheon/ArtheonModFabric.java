@@ -1,5 +1,6 @@
 package com.ndefix.artheon;
 
+import com.ndefix.artheon.altar.AltarMenu;
 import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.loot.FabricChestLoot;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
@@ -10,6 +11,8 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 
 public class ArtheonModFabric implements ModInitializer {
 
@@ -18,10 +21,15 @@ public class ArtheonModFabric implements ModInitializer {
 
         Constants.LOG.info("Hello Fabric world!");
 
+        // Blocks first: the altar's BlockItem refers to its block.
+        ModRegistries.registerBlocks((id, block) -> Registry.register(BuiltInRegistries.BLOCK, id, block));
         ModRegistries.registerDataComponents((id, type) -> Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id, type));
         ModRegistries.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
 
         ModRegistries.registerEntityTypes((id, type) -> Registry.register(BuiltInRegistries.ENTITY_TYPE, id, type));
+
+        ModRegistries.registerMenuTypes(new MenuType<>(AltarMenu::new, FeatureFlags.DEFAULT_FLAGS),
+                (id, type) -> Registry.register(BuiltInRegistries.MENU, id, type));
 
         ModRegistries.registerCreativeTabs(FabricItemGroup::builder,
                 (id, tab) -> Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab));

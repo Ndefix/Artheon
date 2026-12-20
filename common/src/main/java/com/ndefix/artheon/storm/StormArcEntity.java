@@ -1,7 +1,9 @@
 package com.ndefix.artheon.storm;
 
 import com.ndefix.artheon.registry.ModEntities;
+import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.singularity.SingularityTargeting;
+import com.ndefix.artheon.upgrade.UpgradeEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -128,6 +130,12 @@ public class StormArcEntity extends Entity {
     private void strike(ServerLevel level, ServerPlayer owner) {
         int hop = getHop();
         Vec3 impact = this.position().add(getOffset());
+
+        if (level.getEntity(targetId) instanceof Mob mob && mob.isAlive()) {
+            float amount = StormcallerDamage.amount(hop)
+                    * UpgradeEffects.damageMultiplier(owner, ModItems.STORMCALLERS_SIGIL);
+            mob.hurt(StormcallerDamage.create(level, this, owner), amount);
+        }
 
         if (level.getEntity(targetId) instanceof Mob mob && mob.isAlive()) {
             mob.hurt(StormcallerDamage.create(level, this, owner), StormcallerDamage.amount(hop));

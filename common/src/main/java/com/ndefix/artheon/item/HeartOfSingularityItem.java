@@ -106,8 +106,9 @@ public class HeartOfSingularityItem extends Item implements SlotActivatable {
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.RADIUS, "stat.wave_radius", ArtifactTooltip.blocks(SingularityStats.WAVE_RADIUS));
         ArtifactTooltip.stat(tooltip, ACCENT, TooltipIcon.DURATION, "stat.duration",
                 ArtifactTooltip.seconds(SingularityStats.CHARGE_TICKS + SingularityStats.ACTIVE_TICKS));
-        ArtifactTooltip.cooldownStat(tooltip, ACCENT, SingularityStats.COOLDOWN_TICKS);
+        ArtifactTooltip.cooldownStat(tooltip, ACCENT, stack, SingularityStats.COOLDOWN_TICKS);
 
+        ArtifactTooltip.upgrades(tooltip, ACCENT, stack);
         ArtifactTooltip.recharging(tooltip, stack, SingularityStats.COOLDOWN_TICKS);
     }
 }
