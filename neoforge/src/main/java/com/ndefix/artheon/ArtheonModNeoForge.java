@@ -2,8 +2,10 @@ package com.ndefix.artheon;
 
 import com.ndefix.artheon.altar.AltarMenu;
 import com.ndefix.artheon.artifact.ArtifactActivation;
+import com.ndefix.artheon.client.VeinHighlights;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
 import com.ndefix.artheon.network.ReleaseArtifactPayload;
+import com.ndefix.artheon.network.VeinPulsePayload;
 import com.ndefix.artheon.registry.ModRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,6 +69,8 @@ public class ArtheonModNeoForge {
                         ArtifactActivation.handle(player);
                     }
                 });
+        registrar.playToClient(VeinPulsePayload.TYPE, VeinPulsePayload.STREAM_CODEC,
+                (payload, context) -> VeinHighlights.start(payload));
         registrar.playToServer(ReleaseArtifactPayload.TYPE, ReleaseArtifactPayload.STREAM_CODEC,
                 (payload, context) -> {
                     if (context.player() instanceof ServerPlayer player) {

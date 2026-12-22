@@ -37,6 +37,14 @@ public final class ModTags {
     public static final TagKey<EntityType<?>> DAWN_ARC_IMMUNE =
             TagKey.create(Registries.ENTITY_TYPE, Constants.id("dawn_arc_immune"));
 
+    /** Blocks the Veinseeker's Eye always highlights (contains #c:ores and all vanilla ores). Extendable by datapacks. */
+    public static final TagKey<Block> VEIN_DETECTABLE =
+            TagKey.create(Registries.BLOCK, Constants.id("vein_detectable"));
+
+    /** Blocks the Veinseeker's Eye never highlights, even if their name contains "ore". Extendable by datapacks. */
+    public static final TagKey<Block> VEIN_IGNORED =
+            TagKey.create(Registries.BLOCK, Constants.id("vein_ignored"));
+
     private ModTags() {
     }
 }

@@ -25,6 +25,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.AEGIS_OF_THE_UNBROKEN);
                     output.accept(ModItems.STORMCALLERS_SIGIL);
                     output.accept(ModItems.ARC_OF_THE_DAWN);
+                    output.accept(ModItems.VEINSEEKERS_EYE);
 
                     output.accept(com.ndefix.artheon.registry.ModItems.ASCENSION_ALTAR);
                 })

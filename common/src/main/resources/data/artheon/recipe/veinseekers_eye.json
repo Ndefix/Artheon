@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "AKA",
+    " S "
+  ],
+  "key": {
+    "E": { "item": "minecraft:ender_eye" },
+    "A": { "item": "minecraft:amethyst_shard" },
+    "K": { "item": "artheon:relic_core" },
+    "S": { "item": "minecraft:spyglass" }
+  },
+  "result": { "id": "artheon:veinseekers_eye", "count": 1 }
+}

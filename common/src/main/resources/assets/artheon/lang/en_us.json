@@ -150,5 +150,17 @@
   "message.artheon.arc_of_the_dawn.fail.already_active": "Your arc is already drawn",
   "message.artheon.arc_of_the_dawn.fail.too_many": "Too many arcs in this world",
 
+  "item.artheon.veinseekers_eye": "Veinseeker's Eye",
+  "tooltip.artheon.stat.max_ores": "Max ores: %s",
+  "tooltip.artheon.veinseekers_eye.description": "Press [%s] to send out a prospecting pulse.",
+  "tooltip.artheon.veinseekers_eye.effect.1": "Reveals every ore around you through walls,",
+  "tooltip.artheon.veinseekers_eye.effect.2": "modded ores included.",
+
+  "message.artheon.veinseekers_eye.use_slot_hint": "Put the eye in the artifact slot and press %s",
+  "message.artheon.veinseekers_eye.cooldown": "The eye is recharging: %s",
+  "message.artheon.veinseekers_eye.fail.not_loaded": "The area around you is not loaded",
+  "message.artheon.veinseekers_eye.found": "Ores detected: %s",
+  "message.artheon.veinseekers_eye.none": "No ores within range",
+
   "itemGroup.artheon.main": "Artheon"
 }

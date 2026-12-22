@@ -27,6 +27,7 @@ final class ArtheonModNeoForgeClient {
         modEventBus.addListener(ArtheonModNeoForgeClient::onRegisterRenderers);
         modEventBus.addListener(ArtheonModNeoForgeClient::onRegisterTooltipComponents);
         modEventBus.addListener(ArtheonModNeoForgeClient::onRegisterMenuScreens);
+        NeoForge.EVENT_BUS.addListener(ArtheonModNeoForgeClient::onRenderLevel);
     }
 
     private static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
@@ -60,6 +61,12 @@ final class ArtheonModNeoForgeClient {
 
     private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.altar(), AltarScreen::new);
+    }
+
+    private static void onRenderLevel(RenderLevelStageEvent event) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+            VeinHighlightRenderer.render(event.getPoseStack(), event.getCamera().getPosition());
+        }
     }
 
 }

@@ -47,6 +47,7 @@ public final class ModRegistries {
         register.accept(Constants.id("stormcallers_sigil"), com.ndefix.artheon.registry.ModItems.STORMCALLERS_SIGIL);
         register.accept(Constants.id("ascension_altar"), com.ndefix.artheon.registry.ModItems.ASCENSION_ALTAR);
         register.accept(Constants.id("arc_of_the_dawn"), com.ndefix.artheon.registry.ModItems.ARC_OF_THE_DAWN);
+        register.accept(Constants.id("veinseekers_eye"), com.ndefix.artheon.registry.ModItems.VEINSEEKERS_EYE);
     }
 
     public static void registerEntityTypes(BiConsumer<ResourceLocation, EntityType<?>> register) {

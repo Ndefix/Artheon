@@ -5,6 +5,7 @@ import com.ndefix.artheon.artifact.ArtifactActivation;
 import com.ndefix.artheon.loot.FabricChestLoot;
 import com.ndefix.artheon.network.ActivateArtifactPayload;
 import com.ndefix.artheon.network.ReleaseArtifactPayload;
+import com.ndefix.artheon.network.VeinPulsePayload;
 import com.ndefix.artheon.registry.ModRegistries;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -43,6 +44,8 @@ public class ArtheonModFabric implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(ReleaseArtifactPayload.TYPE, ReleaseArtifactPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ReleaseArtifactPayload.TYPE,
                 (payload, context) -> ArtifactActivation.handleRelease(context.player(), payload.cancelled()));
+
+        PayloadTypeRegistry.playS2C().register(VeinPulsePayload.TYPE, VeinPulsePayload.STREAM_CODEC);
 
         FabricChestLoot.register();
 
