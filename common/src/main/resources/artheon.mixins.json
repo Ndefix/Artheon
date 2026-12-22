@@ -8,6 +8,7 @@
     "ItemEntityAccessor",
     "MixinInventoryMenu",
     "MixinPlayer",
+    "MixinServerGamePacketListenerImpl",
     "MixinServerPlayer"
   ],
   "client": [
@@ -16,7 +17,8 @@
     "client.MixinCreativeModeInventoryScreen",
     "client.MixinGui",
     "client.MixinGuiGraphics",
-    "client.MixinInventoryScreen"
+    "client.MixinInventoryScreen",
+    "client.SlotAccessor"
   ],
   "server": [],
   "injectors": {
