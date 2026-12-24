@@ -2,6 +2,7 @@ package com.ndefix.artheon.singularity;
 
 import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.upgrade.UpgradeEffects;
+import com.ndefix.artheon.upgrade.UpgradeStat;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,12 +33,16 @@ public final class SingularityForces {
     private List<ExperienceOrb> orbs = List.of();
     private boolean areaLoaded;
     private boolean needsScan = true;
+    /** Extra blocks from the Event Horizon branch. */
+    private double radiusBonus;
 
     public SingularityForces(SingularityEntity source) {
         this.source = source;
     }
 
     public void tick(ServerLevel level, ServerPlayer owner, int age, float strength) {
+        this.radiusBonus = UpgradeEffects.total(
+                UpgradeEffects.equipped(owner, ModItems.HEART_OF_SINGULARITY), UpgradeStat.RADIUS);
         Vec3 center = SingularityTargeting.centerOf(source);
         if (needsScan || age % SingularityStats.SCAN_INTERVAL == 0) {
             scan(level, owner, center);
@@ -48,7 +53,8 @@ public final class SingularityForces {
         }
 
         boolean refreshSlow = age % SingularityStats.SLOW_REFRESH_INTERVAL == 0;
-        double maxDistanceSqr = SingularityStats.RADIUS * SingularityStats.RADIUS * 1.44;
+        double reach = SingularityStats.RADIUS + radiusBonus;
+        double maxDistanceSqr = reach * reach * 1.44;
 
         for (Mob mob : mobs) {
             if (!mob.isAlive()) {
@@ -86,7 +92,8 @@ public final class SingularityForces {
         Vec3 center = SingularityTargeting.centerOf(source);
         DamageSource damage = SingularityDamage.create(level, source, owner);
         float amount = SingularityStats.PULSE_DAMAGE * UpgradeEffects.damageMultiplier(owner, ModItems.HEART_OF_SINGULARITY);
-        double maxDistanceSqr = SingularityStats.RADIUS * SingularityStats.RADIUS * 1.44;
+        double reach = SingularityStats.RADIUS + radiusBonus;
+        double maxDistanceSqr = reach * reach * 1.44;
 
         for (Mob mob : mobs) {
             if (!mob.isAlive()) {
@@ -106,7 +113,7 @@ public final class SingularityForces {
     /** One-shot gravitational wave: damage plus knockback that respects knockback resistance. */
     public void wave(ServerLevel level, ServerPlayer owner) {
         Vec3 center = SingularityTargeting.centerOf(source);
-        double radius = SingularityStats.WAVE_RADIUS;
+        double radius = SingularityStats.WAVE_RADIUS + radiusBonus;
         if (!SingularityTargeting.isAreaLoaded(level, center, radius)) {
             return;
         }
@@ -137,7 +144,7 @@ public final class SingularityForces {
     }
 
     private void scan(ServerLevel level, ServerPlayer owner, Vec3 center) {
-        double radius = SingularityStats.RADIUS;
+        double radius = SingularityStats.RADIUS + radiusBonus;
         areaLoaded = SingularityTargeting.isAreaLoaded(level, center, radius);
         if (!areaLoaded) {
             mobs = List.of();

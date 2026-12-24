@@ -62,7 +62,7 @@ public class ArtheonModNeoForge {
     private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
 
         // The argument is the network protocol version. Increase it when the packet format changes.
-        PayloadRegistrar registrar = event.registrar("2");
+        PayloadRegistrar registrar = event.registrar("3");
         registrar.playToServer(ActivateArtifactPayload.TYPE, ActivateArtifactPayload.STREAM_CODEC,
                 (payload, context) -> {
                     if (context.player() instanceof ServerPlayer player) {

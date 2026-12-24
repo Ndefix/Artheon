@@ -89,6 +89,18 @@ public final class ModEntities {
             .updateInterval(20)
             .build("dawn_arrow");
 
+    /** Effects of the ascended abilities. ALL_SEEING follows its owner, hence the short update interval. */
+    public static final EntityType<com.ndefix.artheon.ascension.AscensionEffectEntity> ASCENSION_EFFECT = EntityType.Builder
+            .<com.ndefix.artheon.ascension.AscensionEffectEntity>of(
+                    com.ndefix.artheon.ascension.AscensionEffectEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(10)
+            .updateInterval(2)
+            .build("ascension_effect");
+
     private ModEntities() {
     }
 }

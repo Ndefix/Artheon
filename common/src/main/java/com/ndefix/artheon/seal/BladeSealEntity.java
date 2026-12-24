@@ -1,4 +1,7 @@
 package com.ndefix.artheon.seal;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.upgrade.Ascension;
+import com.ndefix.artheon.registry.ModItems;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -99,6 +102,10 @@ public class BladeSealEntity extends Entity {
         if (phase != getPhase()) {
             setPhase(phase);
             onPhaseStart(level, phase);
+            if (phase == BladeSealPhase.FADE
+                    && Ascension.isEquippedAscended(owner, ModItems.SEAL_OF_A_HUNDRED_BLADES)) {
+                AscensionEffectEntity.spawnJudgement(level, owner, this);
+            }
         }
         if (phase == BladeSealPhase.ACTIVE) {
             strikes.tick(level, owner, age);

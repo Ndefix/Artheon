@@ -4,6 +4,9 @@ import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.singularity.SingularityTargeting;
 import com.ndefix.artheon.upgrade.UpgradeEffects;
 import com.ndefix.artheon.upgrade.UpgradeStat;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.ascension.AscensionEffectType;
+import com.ndefix.artheon.upgrade.Ascension;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -90,8 +93,11 @@ public final class AegisForces {
         }
 
         pushMobs(base);
+        if (age % 20 == 0 && Ascension.isEquippedAscended(owner, ModItems.AEGIS_OF_THE_UNBROKEN)) {
+            solarRetribution(level, owner, base);
+        }
         if (age % AegisStats.PROJECTILE_INTERVAL == 0) {
-            destroyProjectiles(level, base);
+            destroyProjectiles(level, base, owner);
         }
     }
 
@@ -132,7 +138,32 @@ public final class AegisForces {
     }
 
     /** Projectiles of hostile mobs that are inside the dome disappear (arrows, fireballs, wither skulls...). */
-    private void destroyProjectiles(ServerLevel level, Vec3 base) {
+    /** Ascended: golden beams strike up to three hostile mobs near the dome. */
+    private void solarRetribution(ServerLevel level, ServerPlayer owner, Vec3 base) {
+        Vec3 origin = base.add(0.0, 3.0, 0.0);
+        int struck = 0;
+        for (Mob mob : mobs) {
+            if (struck >= 3) {
+                break;
+            }
+            if (!mob.isAlive() || !SingularityTargeting.hasLineOfSight(level, source, origin,
+                    SingularityTargeting.centerOf(mob))) {
+                continue;
+            }
+            smite(level, owner, base.add(0.0, AegisStats.RADIUS + 0.6, 0.0), mob);
+            struck++;
+        }
+    }
+
+    private void smite(ServerLevel level, ServerPlayer owner, Vec3 from, Mob mob) {
+        Vec3 target = SingularityTargeting.centerOf(mob);
+        AscensionEffectEntity.spawn(level, AscensionEffectType.SOLAR_BEAM, from, target.subtract(from), 1.0F, 12, owner);
+        mob.hurt(level.damageSources().indirectMagic(source, owner), 7.0F);
+        level.playSound(null, target.x, target.y, target.z, SoundEvents.AMETHYST_BLOCK_RESONATE,
+                SoundSource.PLAYERS, 0.8F, 1.9F);
+    }
+
+    private void destroyProjectiles(ServerLevel level, Vec3 base, ServerPlayer owner) {
         double radius = AegisStats.RADIUS;
         AABB box = new AABB(base.x - radius, base.y - AegisStats.BELOW_BASE_TOLERANCE, base.z - radius,
                 base.x + radius, base.y + radius, base.z + radius);
@@ -144,6 +175,10 @@ public final class AegisForces {
             Vec3 pos = projectile.position();
             level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 4, 0.1, 0.1, 0.1, 0.05);
             level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.5F, 1.4F);
+            if (projectile.getOwner() instanceof Mob shooter && shooter.isAlive()
+                    && Ascension.isEquippedAscended(owner, ModItems.AEGIS_OF_THE_UNBROKEN)) {
+                smite(level, owner, pos, shooter);
+            }
             projectile.discard();
         }
     }
@@ -154,12 +189,18 @@ public final class AegisForces {
         int absorptionAmplifier = AegisStats.ABSORPTION_AMPLIFIER
                 + UpgradeEffects.bonusLevels(owner, ModItems.AEGIS_OF_THE_UNBROKEN, UpgradeStat.ABSORPTION);
 
+        int regeneration = UpgradeEffects.bonusLevels(owner, ModItems.AEGIS_OF_THE_UNBROKEN,
+                UpgradeStat.REGENERATION);
         for (ServerPlayer player : level.players()) {
             if (!player.isAlive() || player.isSpectator() || !AegisTargeting.isInside(player, base)) {
                 continue;
             }
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, remaining,
                     absorptionAmplifier, true, false, true), owner);
+            if (regeneration > 0) {
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, remaining,
+                        regeneration - 1, true, false, true), owner);
+            }
             if (absorbed.add(player.getUUID())) {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, remaining,
                         absorptionAmplifier, true, false, true), owner);

@@ -32,9 +32,12 @@ public final class VeinHighlights {
         public final Block[] blocks;
         /** Distance from the origin to the centre of each block. */
         public final float[] distances;
+        public final int radius;
+        public final int durationTicks;
+        public final boolean ascended;
 
         private Pulse(ResourceKey<Level> dimension, double x, double y, double z, long startMillis,
-                      BlockPos[] positions, Block[] blocks, float[] distances) {
+                      BlockPos[] positions, Block[] blocks, float[] distances, VeinPulsePayload.Style style) {
             this.dimension = dimension;
             this.x = x;
             this.y = y;
@@ -43,6 +46,9 @@ public final class VeinHighlights {
             this.positions = positions;
             this.blocks = blocks;
             this.distances = distances;
+            this.radius = style.radius();
+            this.durationTicks = style.durationTicks();
+            this.ascended = style.ascended();
         }
     }
 
@@ -71,7 +77,7 @@ public final class VeinHighlights {
             distances[i] = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
         }
         current = new Pulse(level.dimension(), payload.x(), payload.y(), payload.z(), Util.getMillis(),
-                positions, blocks, distances);
+                positions, blocks, distances, payload.style());
     }
 
     /** The active pulse, or null when there is none, it has expired or the player is in another dimension. */
@@ -83,7 +89,7 @@ public final class VeinHighlights {
         ClientLevel level = Minecraft.getInstance().level;
         long age = Util.getMillis() - pulse.startMillis;
         if (level == null || !level.dimension().equals(pulse.dimension)
-                || age > VeinStats.HIGHLIGHT_TICKS * TICK_MS) {
+                || age > pulse.durationTicks * TICK_MS) {
             current = null;
             return null;
         }

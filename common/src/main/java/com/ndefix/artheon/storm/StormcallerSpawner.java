@@ -3,6 +3,10 @@ package com.ndefix.artheon.storm;
 import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.registry.ModEntities;
 import com.ndefix.artheon.singularity.SingularityTargeting;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.ascension.AscensionEffectType;
+import com.ndefix.artheon.upgrade.Ascension;
+import com.ndefix.artheon.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -66,6 +70,11 @@ public final class StormcallerSpawner {
         Vec3 start = impact.add(0.0, boltHeight(level, target, impact), 0.0);
         arc.launch(player.getUUID(), target.getUUID(), start, impact, 0, new HashSet<>());
         level.addFreshEntity(arc);
+        if (Ascension.isEquippedAscended(player, ModItems.STORMCALLERS_SIGIL)) {
+            double height = boltHeight(level, target, impact);
+            AscensionEffectEntity.spawn(level, AscensionEffectType.TEMPEST, impact.add(0.0, height, 0.0),
+                    new Vec3(0.0, target.getY() - impact.y - height, 0.0), 6.0F, 130, player);
+        }
 
         // Cast feedback at the player; the bolt itself makes its own sounds and particles.
         Vec3 chest = player.position().add(0.0, player.getBbHeight() * 0.6, 0.0);

@@ -56,11 +56,11 @@ public final class VeinHighlightRenderer {
         long now = Util.getMillis();
         float elapsed = now - pulse.startMillis;
         float waveMs = VeinStats.WAVE_TICKS * (float) VeinHighlights.TICK_MS;
-        float totalMs = VeinStats.HIGHLIGHT_TICKS * (float) VeinHighlights.TICK_MS;
+        float totalMs = pulse.durationTicks * (float) VeinHighlights.TICK_MS;
         float fadeMs = VeinStats.FADE_TICKS * (float) VeinHighlights.TICK_MS;
 
         float waveProgress = Mth.clamp(elapsed / waveMs, 0.0F, 1.0F);
-        float waveRadius = VeinStats.RADIUS * easeOut(waveProgress);
+        float waveRadius = pulse.radius * easeOut(waveProgress);
         float life = 1.0F - Mth.clamp((elapsed - (totalMs - fadeMs)) / fadeMs, 0.0F, 1.0F);
 
         RenderSystem.enableBlend();
@@ -125,13 +125,17 @@ public final class VeinHighlightRenderer {
             }
 
             // Moment at which the wave passed this ore (inverse of easeOut).
-            float revealAt = (1.0F - Mth.sqrt(1.0F - Mth.clamp(distance / VeinStats.RADIUS, 0.0F, 1.0F))) * waveMs;
+            float revealAt = (1.0F - Mth.sqrt(1.0F - Mth.clamp(distance / pulse.radius, 0.0F, 1.0F))) * waveMs;
             float flash = Mth.clamp(1.0F - (elapsed - revealAt) / REVEAL_FLASH_MS, 0.0F, 1.0F);
             float breathe = 0.5F + 0.5F * Mth.sin(time + i * 0.9F);
 
-            int r = (int) (BASE_R + (255 - BASE_R) * flash);
-            int g = (int) (BASE_G + (255 - BASE_G) * flash);
-            int b = (int) (BASE_B + (255 - BASE_B) * flash);
+            // Ascended pulses are golden instead of green.
+            int baseR = pulse.ascended ? 255 : BASE_R;
+            int baseG = pulse.ascended ? 200 : BASE_G;
+            int baseB = pulse.ascended ? 60 : BASE_B;
+            int r = (int) (baseR + (255 - baseR) * flash);
+            int g = (int) (baseG + (255 - baseG) * flash);
+            int b = (int) (baseB + (255 - baseB) * flash);
             int fillAlpha = alpha(life * (0.12F + 0.12F * breathe) + 0.4F * flash);
             int frameAlpha = alpha(life * (0.65F + 0.3F * breathe) + 0.35F * flash);
 

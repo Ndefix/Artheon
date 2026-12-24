@@ -38,6 +38,7 @@ public class ArtheonModFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.STORM_ARC, StormArcRenderer::new);
         EntityRendererRegistry.register(ModEntities.DAWN_BOW, DawnBowRenderer::new);
         EntityRendererRegistry.register(ModEntities.DAWN_ARROW, DawnArrowRenderer::new);
+        EntityRendererRegistry.register(ModEntities.ASCENSION_EFFECT, AscensionEffectRenderer::new);
 
         KeyBindingHelper.registerKeyBinding(ArtifactKeyMappings.ACTIVATE);
 

@@ -26,6 +26,18 @@ public final class ModDataComponents {
             .networkSynchronized(ArtifactUpgrades.STREAM_CODEC)
             .build();
 
+    /** Departure point of the ascended anchor's rift. */
+    public static final DataComponentType<AnchorLocation> RIFT_ECHO = DataComponentType.<AnchorLocation>builder()
+            .persistent(AnchorLocation.CODEC)
+            .networkSynchronized(AnchorLocation.STREAM_CODEC)
+            .build();
+
+    /** Game time at which the rift closes. */
+    public static final DataComponentType<Long> RIFT_ECHO_UNTIL = DataComponentType.<Long>builder()
+            .persistent(Codec.LONG)
+            .networkSynchronized(ByteBufCodecs.VAR_LONG)
+            .build();
+
     private ModDataComponents() {
     }
 }

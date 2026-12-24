@@ -57,12 +57,16 @@ public class StormArcRenderer extends EntityRenderer<StormArcEntity> {
             Matrix4f pose = poseStack.last().pose();
 
             long seed = entity.getId() * 341873128712L + (entity.tickCount / 2) * 132897987541L;
-            float width = (0.6F + 0.4F * StormcallerDamage.falloff(hop)) * (hop == 0 ? 1.4F : 1.0F);
-            float startAlpha = hop == 0 ? 0.0F : 1.0F;
-            LightningBoltMesh.draw(vc, pose, (float) offset.x, (float) offset.y, (float) offset.z,
-                    camX, camY, camZ, seed, width, startAlpha, fade * flicker);
-
-            renderImpact(vc, poseStack, offset, progress, time);
+            if (entity.isPixelStrike()) {
+                PixelStormMesh.bolt(vc, pose, offset, seed, 1.2F, fade * flicker);
+                PixelStormMesh.impact(vc, pose, offset, progress);
+            } else {
+                float width = (0.6F + 0.4F * StormcallerDamage.falloff(hop)) * (hop == 0 ? 1.4F : 1.0F);
+                float startAlpha = hop == 0 ? 0.0F : 1.0F;
+                LightningBoltMesh.draw(vc, pose, (float) offset.x, (float) offset.y, (float) offset.z,
+                        camX, camY, camZ, seed, width, startAlpha, fade * flicker);
+                renderImpact(vc, poseStack, offset, progress, time);
+            }
         }
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }

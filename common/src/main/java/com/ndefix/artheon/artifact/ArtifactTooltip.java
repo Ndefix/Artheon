@@ -3,6 +3,7 @@ package com.ndefix.artheon.artifact;
 import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.client.ClientLevelAccess;
 import com.ndefix.artheon.component.ArtifactUpgrades;
+import com.ndefix.artheon.upgrade.Ascension;
 import com.ndefix.artheon.registry.ModDataComponents;
 import com.ndefix.artheon.upgrade.UpgradeBranch;
 import com.ndefix.artheon.upgrade.UpgradeTrees;
@@ -154,6 +155,14 @@ public final class ArtifactTooltip {
                     .append(branch.name().withStyle(ChatFormatting.GRAY))
                     .append(Component.literal(" " + level + "/" + branch.maxLevel() + "  ").withStyle(ChatFormatting.WHITE))
                     .append(branch.describe(level).withStyle(ChatFormatting.GREEN)));
+        }
+        if (Ascension.isAscended(stack)) {
+            String key = "ascension." + Constants.MOD_ID + "." + Ascension.abilityId(stack.getItem());
+            blank(tooltip);
+            tooltip.add(Component.literal("\u2726 ").append(Component.translatable(key))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+            tooltip.add(Component.translatable(key + ".desc1").withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.translatable(key + ".desc2").withStyle(ChatFormatting.GOLD));
         }
     }
 

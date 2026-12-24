@@ -4,14 +4,30 @@ import com.ndefix.artheon.Constants;
 
 import java.util.Locale;
 
-/** What a branch changes. Each stat is applied in exactly one place (see UpgradeEffects). */
+/** What a branch changes. */
 public enum UpgradeStat {
     /** Shorter cooldown: the branch value is the fraction removed from it. */
     COOLDOWN(Format.PERCENT_LESS),
     /** More damage: the branch value is the fraction added to it. */
     DAMAGE(Format.PERCENT_MORE),
-    /** Extra levels of the Absorption effect (flat). */
-    ABSORPTION(Format.FLAT);
+    /** Extra levels of the Absorption effect. */
+    ABSORPTION(Format.FLAT),
+    /** Extra radius in blocks. */
+    RADIUS(Format.FLAT),
+    /** Seconds of Slowness applied by a hit. */
+    SLOW(Format.FLAT),
+    /** Level of the Regeneration effect. */
+    REGENERATION(Format.FLAT),
+    /** Extra chain targets. */
+    TARGETS(Format.FLAT),
+    /** Extra pierced mobs. */
+    PIERCE(Format.FLAT),
+    /** Seconds of protection after a teleport. */
+    WARD(Format.FLAT),
+    /** Seconds of speed after a teleport. */
+    SPEED(Format.FLAT),
+    /** Extra seconds of highlight. */
+    DURATION(Format.FLAT);
 
     private enum Format {
         PERCENT_LESS, PERCENT_MORE, FLAT

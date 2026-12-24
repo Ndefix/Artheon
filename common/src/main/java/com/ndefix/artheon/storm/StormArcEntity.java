@@ -4,6 +4,7 @@ import com.ndefix.artheon.registry.ModEntities;
 import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.singularity.SingularityTargeting;
 import com.ndefix.artheon.upgrade.UpgradeEffects;
+import com.ndefix.artheon.upgrade.UpgradeStat;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -41,6 +42,8 @@ public class StormArcEntity extends Entity {
             SynchedEntityData.defineId(StormArcEntity.class, EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Integer> DATA_HOP =
             SynchedEntityData.defineId(StormArcEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_PIXEL =
+            SynchedEntityData.defineId(StormArcEntity.class, EntityDataSerializers.BOOLEAN);
 
     private static final double RENDER_DISTANCE_SQR = 128.0 * 128.0;
 
@@ -51,6 +54,8 @@ public class StormArcEntity extends Entity {
     private Set<UUID> hitTargets = new HashSet<>();
     private boolean struck;
     private boolean chained;
+    /** Tempest strikes do not jump and deal less damage. */
+    private boolean single;
 
     // Client only.
     private boolean clientBurstDone;
@@ -74,6 +79,14 @@ public class StormArcEntity extends Entity {
         this.entityData.set(DATA_HOP, hop);
     }
 
+    public void makeSingleStrike() {
+        this.single = true;
+        this.entityData.set(DATA_PIXEL, true);
+    }
+
+    public boolean isPixelStrike() {
+        return this.entityData.get(DATA_PIXEL);
+    }
     /** Vector from the entity position (bolt start) to the impact point. */
     public Vec3 getOffset() {
         Vector3f offset = this.entityData.get(DATA_OFFSET);
@@ -89,6 +102,7 @@ public class StormArcEntity extends Entity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_OFFSET, new Vector3f());
         builder.define(DATA_HOP, 0);
+        builder.define(DATA_PIXEL, false);
     }
 
     @Override
@@ -122,7 +136,7 @@ public class StormArcEntity extends Entity {
             chained = true;
             ServerPlayer owner = resolveOwner(level);
             if (owner != null) {
-                chain(level);
+                chain(level, owner);
             }
         }
     }
@@ -134,24 +148,22 @@ public class StormArcEntity extends Entity {
         if (level.getEntity(targetId) instanceof Mob mob && mob.isAlive()) {
             float amount = StormcallerDamage.amount(hop)
                     * UpgradeEffects.damageMultiplier(owner, ModItems.STORMCALLERS_SIGIL);
-            mob.hurt(StormcallerDamage.create(level, this, owner), amount);
-        }
-
-        if (level.getEntity(targetId) instanceof Mob mob && mob.isAlive()) {
-            mob.hurt(StormcallerDamage.create(level, this, owner), StormcallerDamage.amount(hop));
+            mob.hurt(StormcallerDamage.create(level, this, owner), single ? amount * 0.6F : amount);
         }
 
         level.playSound(null, impact.x, impact.y, impact.z, SoundEvents.LIGHTNING_BOLT_IMPACT,
                 SoundSource.PLAYERS, 0.8F, Math.min(1.9F, 1.0F + 0.08F * hop));
-        if (hop == 0) {
+        if (hop == 0 && !single) {
             level.playSound(null, impact.x, impact.y, impact.z, SoundEvents.LIGHTNING_BOLT_THUNDER,
                     SoundSource.PLAYERS, 1.2F, 1.3F);
         }
     }
 
-    private void chain(ServerLevel level) {
+    private void chain(ServerLevel level, ServerPlayer owner) {
         int nextHop = getHop() + 1;
-        if (nextHop >= StormcallerStats.MAX_TARGETS) {
+        int maxTargets = StormcallerStats.MAX_TARGETS + (int) UpgradeEffects.total(
+                UpgradeEffects.equipped(owner, ModItems.STORMCALLERS_SIGIL), UpgradeStat.TARGETS);
+        if (single || nextHop >= maxTargets) {
             return;
         }
 

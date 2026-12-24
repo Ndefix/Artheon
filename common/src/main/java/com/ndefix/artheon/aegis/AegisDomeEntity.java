@@ -1,4 +1,9 @@
 package com.ndefix.artheon.aegis;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.ascension.AscensionEffectType;
+import com.ndefix.artheon.upgrade.Ascension;
+import com.ndefix.artheon.registry.ModItems;
+import net.minecraft.world.phys.Vec3;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -103,6 +108,10 @@ public class AegisDomeEntity extends Entity {
         if (!burstDone) {
             burstDone = true;
             forces.burst(level);
+            if (Ascension.isEquippedAscended(owner, ModItems.AEGIS_OF_THE_UNBROKEN)) {
+                AscensionEffectEntity.spawn(level, AscensionEffectType.AEGIS_CROWN, position(), Vec3.ZERO,
+                        (float) AegisStats.RADIUS, AegisStats.APPEAR_TICKS + AegisStats.ACTIVE_TICKS, owner);
+            }
             level.playSound(null, getX(), getY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F, 0.7F);
         }
 

@@ -1,4 +1,6 @@
 package com.ndefix.artheon.dawn;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.ascension.AscensionEffectType;
 
 import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.upgrade.UpgradeEffects;
@@ -46,6 +48,7 @@ public class DawnArrowEntity extends Entity {
     private UUID ownerId;
     private int lifetime;
     private int pierceLeft;
+    private boolean sunburst;
     private final Set<Integer> hitMobs = new HashSet<>();
 
     public DawnArrowEntity(EntityType<? extends DawnArrowEntity> type, Level level) {
@@ -61,6 +64,23 @@ public class DawnArrowEntity extends Entity {
         this.pierceLeft = DawnArcStats.pierce(power);
         this.lifetime = DawnArcStats.lifetimeTicks(power);
         this.setDeltaMovement(direction.scale(DawnArcStats.speed(power)));
+    }
+
+    public void addPierce(int extra) {
+        this.pierceLeft += extra;
+    }
+
+    public void enableSunburst() {
+        this.sunburst = true;
+    }
+
+    private void burst(ServerLevel level, ServerPlayer owner, Vec3 pos) {
+        if (this.sunburst) {
+            AscensionEffectEntity.spawn(level, AscensionEffectType.SUNBURST, pos, Vec3.ZERO,
+                    3.0F + 3.0F * getPower(), 30, owner);
+            level.playSound(null, pos.x, pos.y, pos.z, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.3F);
+        }
     }
 
     public float getPower() {
@@ -85,6 +105,9 @@ public class DawnArrowEntity extends Entity {
     private void serverTick(ServerLevel level) {
         ServerPlayer owner = resolveOwner(level);
         if (owner == null || --this.lifetime < 0) {
+            if (owner != null) {
+                burst(level, owner, this.position());
+            }
             this.discard();
             return;
         }
@@ -113,6 +136,8 @@ public class DawnArrowEntity extends Entity {
 
         if (blocked || stop != null) {
             DawnArcEffects.impact(level, end, getPower());
+            // Pulled back a little so the burst is not inside the block that was hit.
+            burst(level, owner, end.subtract(this.getDeltaMovement().normalize().scale(0.3)));
             this.discard();
         }
     }

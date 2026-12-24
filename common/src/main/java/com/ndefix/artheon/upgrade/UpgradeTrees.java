@@ -2,7 +2,6 @@ package com.ndefix.artheon.upgrade;
 
 import com.ndefix.artheon.registry.ModItems;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 
 import java.util.HashMap;
 import java.util.List;
@@ -14,14 +13,21 @@ public final class UpgradeTrees {
     private static final Map<Item, List<UpgradeBranch>> TREES = new HashMap<>();
 
     static {
-        register(ModItems.WAYFARERS_ANCHOR, recharge());
-        register(ModItems.HEART_OF_SINGULARITY, recharge(), overcharge(Items.ENDER_EYE));
-        register(ModItems.SEAL_OF_A_HUNDRED_BLADES, recharge(), overcharge(Items.NETHERITE_SWORD));
+        register(ModItems.WAYFARERS_ANCHOR, recharge(),
+                branch("safe_arrival", UpgradeStat.WARD, 3.0), branch("momentum", UpgradeStat.SPEED, 4.0));
+        register(ModItems.HEART_OF_SINGULARITY, recharge(), overcharge(),
+                branch("event_horizon", UpgradeStat.RADIUS, 1.0));
+        register(ModItems.SEAL_OF_A_HUNDRED_BLADES, recharge(), overcharge(),
+                branch("binding_steel", UpgradeStat.SLOW, 1.0));
         register(ModItems.AEGIS_OF_THE_UNBROKEN, recharge(),
-                UpgradeBranch.of("bulwark", UpgradeStat.ABSORPTION, 1.0, Items.SHIELD, 4, 6, 9));
-        register(ModItems.STORMCALLERS_SIGIL, recharge(), overcharge(Items.LIGHTNING_ROD));
-        register(ModItems.ARC_OF_THE_DAWN, recharge(), overcharge(Items.SPECTRAL_ARROW));
-        register(ModItems.VEINSEEKERS_EYE, recharge());
+                UpgradeBranch.of("bulwark", UpgradeStat.ABSORPTION, 1.0, 4, 6, 9),
+                branch("restoration", UpgradeStat.REGENERATION, 1.0));
+        register(ModItems.STORMCALLERS_SIGIL, recharge(), overcharge(),
+                branch("conduction", UpgradeStat.TARGETS, 2.0));
+        register(ModItems.ARC_OF_THE_DAWN, recharge(), overcharge(),
+                branch("piercing_light", UpgradeStat.PIERCE, 2.0));
+        register(ModItems.VEINSEEKERS_EYE, recharge(),
+                branch("far_sight", UpgradeStat.RADIUS, 3.0), branch("lingering_vision", UpgradeStat.DURATION, 4.0));
     }
 
     private UpgradeTrees() {
@@ -32,12 +38,16 @@ public final class UpgradeTrees {
         return TREES.getOrDefault(item, List.of());
     }
 
-    private static UpgradeBranch recharge() {
-        return UpgradeBranch.of("rapid_recharge", UpgradeStat.COOLDOWN, 0.10, Items.CLOCK, 3, 5, 8);
+    private static UpgradeBranch branch(String id, UpgradeStat stat, double perLevel) {
+        return UpgradeBranch.of(id, stat, perLevel, 3, 5, 8);
     }
 
-    private static UpgradeBranch overcharge(Item icon) {
-        return UpgradeBranch.of("overcharge", UpgradeStat.DAMAGE, 0.15, icon, 3, 5, 8);
+    private static UpgradeBranch recharge() {
+        return branch("rapid_recharge", UpgradeStat.COOLDOWN, 0.10);
+    }
+
+    private static UpgradeBranch overcharge() {
+        return branch("overcharge", UpgradeStat.DAMAGE, 0.15);
     }
 
     private static void register(Item item, UpgradeBranch... branches) {

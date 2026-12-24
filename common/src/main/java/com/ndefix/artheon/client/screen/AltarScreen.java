@@ -4,6 +4,8 @@ import com.ndefix.artheon.altar.AltarLayout;
 import com.ndefix.artheon.altar.AltarMenu;
 import com.ndefix.artheon.altar.AltarStats;
 import com.ndefix.artheon.component.ArtifactUpgrades;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.ndefix.artheon.upgrade.Ascension;
 import com.ndefix.artheon.registry.ModDataComponents;
 import com.ndefix.artheon.upgrade.UpgradeBranch;
 import com.ndefix.artheon.upgrade.UpgradeTrees;
@@ -200,6 +202,10 @@ public class AltarScreen extends AbstractContainerScreen<AltarMenu> {
             g.renderComponentTooltip(this.font, exchangeTooltip(), mouseX, mouseY);
             return;
         }
+        if (overAscension(mouseX, mouseY)) {
+            g.renderComponentTooltip(this.font, ascensionTooltip(), mouseX, mouseY);
+            return;
+        }
         NodeRef node = nodeAt(mouseX, mouseY);
         if (node != null) {
             g.renderComponentTooltip(this.font, nodeTooltip(node), mouseX, mouseY);
@@ -347,6 +353,7 @@ public class AltarScreen extends AbstractContainerScreen<AltarMenu> {
         int slotX = this.leftPos + AltarLayout.ARTIFACT_X;
         int slotY = this.topPos + AltarLayout.ARTIFACT_Y;
         drawArtifactSlotFrame(g, slotX, slotY, now);
+        drawAscension(g, mouseX, mouseY, now);
 
         List<UpgradeBranch> branches = branches();
         if (branches.isEmpty()) {
@@ -415,7 +422,8 @@ public class AltarScreen extends AbstractContainerScreen<AltarMenu> {
         g.fill(x, y, x + NODE_SIZE, y + NODE_SIZE, border);
         g.fill(x + 1, y + 1, x + NODE_SIZE - 1, y + NODE_SIZE - 1, bought ? 0xFF3A2C0C : PANEL);
 
-        g.renderItem(new ItemStack(branch.icon()), x + 2, y + 2);
+        RenderSystem.enableBlend();
+        g.blit(branch.icon(), x + 2, y + 2, 0, 0, 16, 16, 16, 16);
 
         g.pose().pushPose();
         g.pose().translate(0.0F, 0.0F, Z_OVER);
@@ -492,6 +500,13 @@ public class AltarScreen extends AbstractContainerScreen<AltarMenu> {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 0) {
+            if (overAscension(mouseX, mouseY)) {
+                if (Ascension.isReady(this.menu.getArtifact()) && this.menu.getStardust() >= Ascension.COST) {
+                    playClick();
+                    sendButton(AltarMenu.BUTTON_ASCEND);
+                }
+                return true;
+            }
             if (overExchangeButton(mouseX, mouseY)) {
                 if (canExchange()) {
                     playClick();
@@ -519,6 +534,86 @@ public class AltarScreen extends AbstractContainerScreen<AltarMenu> {
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    // ------------------------------------------------------------------------------------------------------
+    // Ascension node, to the right of the artifact slot
+    // ------------------------------------------------------------------------------------------------------
+
+    private static final int ASCENSION_X = 140;
+    private static final int ASCENSION_Y = 38;
+
+    private boolean overAscension(double mouseX, double mouseY) {
+        if (branches().isEmpty()) {
+            return false;
+        }
+        int x = this.leftPos + ASCENSION_X;
+        int y = this.topPos + ASCENSION_Y;
+        return mouseX >= x && mouseX < x + NODE_SIZE && mouseY >= y && mouseY < y + NODE_SIZE;
+    }
+
+    private void drawAscension(GuiGraphics g, int mouseX, int mouseY, long now) {
+        ItemStack artifact = this.menu.getArtifact();
+        if (branches().isEmpty() || Ascension.abilityId(artifact.getItem()) == null) {
+            return;
+        }
+        boolean ascended = Ascension.isAscended(artifact);
+        boolean ready = Ascension.isReady(artifact);
+        int x = this.leftPos + ASCENSION_X;
+        int y = this.topPos + ASCENSION_Y;
+        float pulse = 0.5F + 0.5F * Mth.sin((now % 6283L) / 250.0F);
+
+        // Progress of all paths on the left side.
+        String progress = Ascension.boughtLevels(artifact) + "/" + Ascension.totalLevels(artifact);
+        g.drawString(this.font, progress, this.leftPos + 60, this.topPos + AltarLayout.ARTIFACT_Y + 5,
+                ascended || ready ? TEXT_GOLD : TEXT_BLUE, true);
+
+        g.fill(this.leftPos + AltarLayout.ARTIFACT_X + 19, y + 9, x, y + 11,
+                ascended ? mix(GOLD, 0xFFFFFFFF, pulse) : ready ? GOLD : LINE_DIM);
+
+        if (ascended || ready) {
+            int glow = (int) (40 + 60 * pulse);
+            g.fill(x - 4, y - 4, x + NODE_SIZE + 4, y + NODE_SIZE + 4, (glow << 24) | 0xFFD060);
+            g.fill(x - 2, y - 2, x + NODE_SIZE + 2, y + NODE_SIZE + 2, ((glow + 60) << 24) | 0xB070FF);
+        }
+        int border = ascended ? mix(GOLD, 0xFFFFFFFF, pulse) : ready ? mix(GOLD, 0xFFB070FF, pulse) : 0xFF29315E;
+        g.fill(x, y, x + NODE_SIZE, y + NODE_SIZE, border);
+        g.fill(x + 1, y + 1, x + NODE_SIZE - 1, y + NODE_SIZE - 1, ascended ? 0xFF4A2A70 : PANEL);
+        RenderSystem.enableBlend();
+        g.blit(Ascension.icon(artifact.getItem()), x + 2, y + 2, 0, 0, 16, 16, 16, 16);
+
+        if (!ascended && !ready) {
+            g.fill(x + 1, y + 1, x + NODE_SIZE - 1, y + NODE_SIZE - 1, 0xA0050A1E);
+        }
+        if (overAscension(mouseX, mouseY)) {
+            g.fill(x + 1, y + 1, x + NODE_SIZE - 1, y + NODE_SIZE - 1, 0x30FFFFFF);
+        }
+        if (ascended) {
+            // Sparks circling the node.
+            for (int i = 0; i < 6; i++) {
+                double angle = (now % 6283L) / 600.0 + i * Math.PI / 3.0;
+                drawStar(g, x + NODE_SIZE / 2 + (int) Math.round(Math.cos(angle) * 17.0),
+                        y + NODE_SIZE / 2 + (int) Math.round(Math.sin(angle) * 13.0), GOLD_LIGHT);
+            }
+        }
+    }
+
+    private List<Component> ascensionTooltip() {
+        ItemStack artifact = this.menu.getArtifact();
+        String key = "ascension.artheon." + Ascension.abilityId(artifact.getItem());
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable(key).withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+        lines.add(Component.translatable(key + ".desc1").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(key + ".desc2").withStyle(ChatFormatting.GRAY));
+        if (Ascension.isAscended(artifact)) {
+            lines.add(Component.translatable("gui.artheon.altar.ascended").withStyle(ChatFormatting.GOLD));
+        } else if (!Ascension.isReady(artifact)) {
+            lines.add(Component.translatable("gui.artheon.altar.ascension_locked").withStyle(ChatFormatting.RED));
+        } else {
+            lines.add(Component.translatable("gui.artheon.altar.cost", Ascension.COST)
+                    .withStyle(this.menu.getStardust() >= Ascension.COST ? ChatFormatting.GREEN : ChatFormatting.RED));
+        }
+        return lines;
     }
 
     private void sendButton(int id) {

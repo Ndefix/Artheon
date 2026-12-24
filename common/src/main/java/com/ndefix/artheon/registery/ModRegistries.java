@@ -36,6 +36,8 @@ public final class ModRegistries {
         register.accept(Constants.id("anchor_location"), com.ndefix.artheon.registry.ModDataComponents.ANCHOR_LOCATION);
         register.accept(Constants.id("ready_at_tick"), com.ndefix.artheon.registry.ModDataComponents.READY_AT_TICK);
         register.accept(Constants.id("artifact_upgrades"), com.ndefix.artheon.registry.ModDataComponents.ARTIFACT_UPGRADES);
+        register.accept(Constants.id("rift_echo"), com.ndefix.artheon.registry.ModDataComponents.RIFT_ECHO);
+        register.accept(Constants.id("rift_echo_until"), com.ndefix.artheon.registry.ModDataComponents.RIFT_ECHO_UNTIL);
     }
 
     public static void registerItems(BiConsumer<ResourceLocation, Item> register) {
@@ -58,6 +60,8 @@ public final class ModRegistries {
         register.accept(Constants.id("storm_arc"), com.ndefix.artheon.registry.ModEntities.STORM_ARC);
         register.accept(Constants.id("dawn_bow"), com.ndefix.artheon.registry.ModEntities.DAWN_BOW);
         register.accept(Constants.id("dawn_arrow"), com.ndefix.artheon.registry.ModEntities.DAWN_ARROW);
+        register.accept(Constants.id("ascension_effect"),
+                com.ndefix.artheon.registry.ModEntities.ASCENSION_EFFECT);
     }
 
     public static void registerCreativeTabs(Supplier<CreativeModeTab.Builder> loaderBuilder,

@@ -8,6 +8,9 @@ import com.ndefix.artheon.registry.ModBlocks;
 import com.ndefix.artheon.registry.ModDataComponents;
 import com.ndefix.artheon.registry.ModMenus;
 import com.ndefix.artheon.teleport.AnchorEffects;
+import com.ndefix.artheon.upgrade.Ascension;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.ascension.AscensionEffectType;
 import com.ndefix.artheon.upgrade.StardustHolder;
 import com.ndefix.artheon.upgrade.UpgradeBranch;
 import com.ndefix.artheon.upgrade.UpgradeTrees;
@@ -37,6 +40,7 @@ public class AltarMenu extends AbstractContainerMenu {
 
     public static final int BUTTON_EXCHANGE_ONE = 0;
     public static final int BUTTON_EXCHANGE_BULK = 1;
+    public static final int BUTTON_ASCEND = 50;
     /** Button id of branch i is BUTTON_BUY_BASE + i. */
     public static final int BUTTON_BUY_BASE = 100;
 
@@ -105,6 +109,9 @@ public class AltarMenu extends AbstractContainerMenu {
         if (id == BUTTON_EXCHANGE_BULK) {
             return exchange(serverPlayer, AltarStats.BULK_STARDUST);
         }
+        if (id == BUTTON_ASCEND) {
+            return ascend(serverPlayer);
+        }
         if (id >= BUTTON_BUY_BASE) {
             return buy(serverPlayer, id - BUTTON_BUY_BASE);
         }
@@ -171,6 +178,35 @@ public class AltarMenu extends AbstractContainerMenu {
             if (world instanceof ServerLevel altarLevel) {
                 altarLevel.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5,
                         14, 0.25, 0.2, 0.25, 0.04);
+            }
+        });
+        return true;
+    }
+
+    private boolean ascend(ServerPlayer serverPlayer) {
+        ItemStack stack = artifactContainer.getItem(ARTIFACT_SLOT);
+        if (stack.isEmpty() || !Ascension.isReady(stack)) {
+            return false;
+        }
+        StardustHolder holder = StardustHolder.of(serverPlayer);
+        if (holder.artheon$getStardust() < Ascension.COST) {
+            deny(serverPlayer);
+            return false;
+        }
+
+        holder.artheon$setStardust(holder.artheon$getStardust() - Ascension.COST);
+        ArtifactUpgrades upgrades = stack.getOrDefault(ModDataComponents.ARTIFACT_UPGRADES, ArtifactUpgrades.EMPTY);
+        stack.set(ModDataComponents.ARTIFACT_UPGRADES, upgrades.with(Ascension.BRANCH_ID, 1));
+        artifactContainer.setChanged();
+
+        serverPlayer.serverLevel().playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(),
+                SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.2F, 1.6F);
+        access.execute((world, pos) -> {
+            if (world instanceof ServerLevel altarLevel) {
+                AscensionEffectEntity.spawn(altarLevel, AscensionEffectType.ASCEND,
+                        pos.getCenter().add(0.0, 0.5, 0.0), net.minecraft.world.phys.Vec3.ZERO, 3.0F, 60, null);
+                altarLevel.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.4, pos.getZ() + 0.5,
+                        60, 0.3, 0.5, 0.3, 0.15);
             }
         });
         return true;

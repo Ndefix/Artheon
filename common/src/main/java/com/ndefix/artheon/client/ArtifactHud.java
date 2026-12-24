@@ -4,6 +4,7 @@ import com.ndefix.artheon.Constants;
 import com.ndefix.artheon.artifact.ArtifactContainer;
 import com.ndefix.artheon.artifact.ArtifactHolder;
 import com.ndefix.artheon.artifact.SlotActivatable;
+import com.ndefix.artheon.upgrade.Ascension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -49,6 +50,9 @@ public final class ArtifactHud {
 
             int x = baseX + drawn * (FRAME + GAP_BETWEEN);
             drawFrame(graphics, x, y);
+            if (Ascension.isAscended(stack)) {
+                drawAscendedFrame(graphics, x, y, now);
+            }
             // Same 3 px inset the vanilla hotbar uses for its items.
             graphics.renderItem(stack, x + 3, y + 3);
             if (stack.getItem() instanceof SlotActivatable artifact) {
@@ -58,6 +62,25 @@ public final class ArtifactHud {
                 graphics.renderItemDecorations(minecraft.font, stack, x + 3, y + 3);
             }
             drawn++;
+        }
+    }
+
+    /** Pulsing violet-gold border with two sparks running around it. */
+    private static void drawAscendedFrame(GuiGraphics graphics, int x, int y, float now) {
+        int alpha = 150 + (int) (100.0F * (0.5F + 0.5F * (float) Math.sin(now * 0.15F)));
+        int color = (alpha << 24) | 0xFFC640;
+        graphics.fill(x - 1, y - 1, x + FRAME + 1, y, color);
+        graphics.fill(x - 1, y + FRAME, x + FRAME + 1, y + FRAME + 1, color);
+        graphics.fill(x - 1, y, x, y + FRAME, color);
+        graphics.fill(x + FRAME, y, x + FRAME + 1, y + FRAME, color);
+        graphics.fill(x - 2, y - 2, x + FRAME + 2, y - 1, 0x60B070FF);
+        for (int i = 0; i < 2; i++) {
+            int step = ((int) now + i * 2 * FRAME) % (4 * FRAME);
+            int along = step % FRAME;
+            int side = step / FRAME;
+            int sx = side == 0 ? x + along : side == 1 ? x + FRAME : side == 2 ? x + FRAME - along : x - 1;
+            int sy = side == 0 ? y - 1 : side == 1 ? y + along : side == 2 ? y + FRAME : y + FRAME - along;
+            graphics.fill(sx - 1, sy - 1, sx + 2, sy + 2, 0xFFFFF4C0);
         }
     }
 

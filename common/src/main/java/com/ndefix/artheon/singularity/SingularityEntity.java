@@ -1,4 +1,8 @@
 package com.ndefix.artheon.singularity;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.ascension.AscensionEffectType;
+import com.ndefix.artheon.upgrade.Ascension;
+import com.ndefix.artheon.registry.ModItems;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -136,6 +140,10 @@ public class SingularityEntity extends Entity {
             }
             case DONE -> {
                 forces.wave(level, owner);
+                if (Ascension.isEquippedAscended(owner, ModItems.HEART_OF_SINGULARITY)) {
+                    AscensionEffectEntity.spawn(level, AscensionEffectType.SUPERNOVA, new Vec3(x, y, z), Vec3.ZERO,
+                            12.0F, 46, owner);
+                }
                 level.playSound(null, x, y, z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.0F, 0.7F);
                 level.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.5F, 1.5F);
             }

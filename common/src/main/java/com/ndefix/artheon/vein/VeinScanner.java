@@ -37,8 +37,7 @@ public final class VeinScanner {
      * there are more than MAX_ORES. The caller must have checked isAreaLoaded first.
      * To scan a cube instead of a sphere, delete the two "radiusSqr" distance checks below.
      */
-    public static List<BlockPos> scan(ServerLevel level, Vec3 center) {
-        int radius = VeinStats.RADIUS;
+    public static List<BlockPos> scan(ServerLevel level, Vec3 center, int radius){
         double radiusSqr = (double) radius * radius;
 
         int minX = Mth.floor(center.x - radius);

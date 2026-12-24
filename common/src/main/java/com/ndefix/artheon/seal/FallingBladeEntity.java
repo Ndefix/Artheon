@@ -2,6 +2,9 @@ package com.ndefix.artheon.seal;
 
 import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.upgrade.UpgradeEffects;
+import com.ndefix.artheon.upgrade.UpgradeStat;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -75,6 +78,11 @@ public class FallingBladeEntity extends Entity {
                 x + BladeSealStats.HIT_RADIUS, y + BladeSealStats.HIT_HALF_HEIGHT, z + BladeSealStats.HIT_RADIUS);
         for (Mob mob : level.getEntitiesOfClass(Mob.class, box, BladeSealTargeting::isHostile)) {
             mob.hurt(damage, amount);
+            int slowTicks = 20 * (int) UpgradeEffects.total(
+                    UpgradeEffects.equipped(owner, ModItems.SEAL_OF_A_HUNDRED_BLADES), UpgradeStat.SLOW);
+            if (slowTicks > 0 && mob.isAlive()) {
+                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 2), owner);
+            }
         }
 
         level.sendParticles(ParticleTypes.CRIT, x, y, z, 6, 0.2, 0.3, 0.2, 0.25);

@@ -4,6 +4,8 @@ import com.ndefix.artheon.registry.ModEntities;
 import com.ndefix.artheon.registry.ModItems;
 import com.ndefix.artheon.singularity.SingularityTargeting;
 import com.ndefix.artheon.upgrade.UpgradeEffects;
+import com.ndefix.artheon.upgrade.UpgradeStat;
+import com.ndefix.artheon.upgrade.Ascension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -198,6 +200,11 @@ public class DawnBowEntity extends Entity {
         }
         arrow.moveTo(origin.x, origin.y, origin.z, 0.0F, 0.0F);
         arrow.launch(owner.getUUID(), aimDirection(level, owner, frame, origin), power);
+        arrow.addPierce((int) UpgradeEffects.total(
+                UpgradeEffects.equipped(owner, ModItems.ARC_OF_THE_DAWN), UpgradeStat.PIERCE));
+        if (power >= 0.6F && Ascension.isEquippedAscended(owner, ModItems.ARC_OF_THE_DAWN)) {
+            arrow.enableSunburst();
+        }
         level.addFreshEntity(arrow);
 
         DawnArcEffects.muzzle(level, origin, power);

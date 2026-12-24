@@ -6,6 +6,13 @@ import com.ndefix.artheon.component.AnchorLocation;
 import com.ndefix.artheon.registry.ModDataComponents;
 import com.ndefix.artheon.teleport.AnchorEffects;
 import com.ndefix.artheon.teleport.AnchorSafety;
+import com.ndefix.artheon.ascension.AscensionEffectEntity;
+import com.ndefix.artheon.ascension.AscensionEffectType;
+import com.ndefix.artheon.upgrade.Ascension;
+import com.ndefix.artheon.upgrade.UpgradeEffects;
+import com.ndefix.artheon.upgrade.UpgradeStat;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -58,6 +65,10 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
     @Override
     public boolean activateFromSlot(ServerLevel level, ServerPlayer player, ItemStack stack) {
         long now = level.getGameTime();
+
+        if (returnThroughRift(level, player, stack, now)) {
+            return true;
+        }
 
         int remaining = ArtifactCooldown.remaining(stack, now, COOLDOWN_TICKS);
         if (remaining > 0) {
@@ -123,7 +134,8 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
             return;
         }
 
-        AnchorEffects.playDeparture(level, player.position());
+        Vec3 departure = player.position();
+        AnchorEffects.playDeparture(level, departure);
         player.connection.teleport(target.x, target.y, target.z, player.getYRot(), player.getXRot());
         player.fallDistance = 0.0F;
         AnchorEffects.playArrival(level, target);
@@ -131,6 +143,73 @@ public class WayfarersAnchorItem extends Item implements SlotActivatable {
         // Cooldown is applied only after a successful teleport.
         stack.remove(ModDataComponents.ANCHOR_LOCATION);
         ArtifactCooldown.start(player, this, stack, now, COOLDOWN_TICKS);
+        applyArrivalBuffs(player, stack);
+        if (Ascension.isAscended(stack)) {
+            openRift(level, player, stack, departure, target, now);
+        }
+    }
+
+    /** How long the rift back to the departure point stays open. */
+    private static final int RIFT_TICKS = 15 * 20;
+
+    private static void applyArrivalBuffs(ServerPlayer player, ItemStack stack) {
+        int ward = 20 * (int) UpgradeEffects.total(stack, UpgradeStat.WARD);
+        if (ward > 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ward, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, ward, 0));
+        }
+        int speed = 20 * (int) UpgradeEffects.total(stack, UpgradeStat.SPEED);
+        if (speed > 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, speed, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP, speed, 1));
+        }
+    }
+
+    private void openRift(ServerLevel level, ServerPlayer player, ItemStack stack, Vec3 departure, Vec3 arrival,
+                          long now) {
+        stack.set(ModDataComponents.RIFT_ECHO,
+                new AnchorLocation(level.dimension(), departure.x, departure.y, departure.z));
+        stack.set(ModDataComponents.RIFT_ECHO_UNTIL, now + RIFT_TICKS);
+        AscensionEffectEntity.spawn(level, AscensionEffectType.RIFT_ECHO, departure, Vec3.ZERO, 1.2F,
+                RIFT_TICKS, player);
+        AscensionEffectEntity.spawn(level, AscensionEffectType.RIFT_BURST, arrival.add(0.0, 1.0, 0.0), Vec3.ZERO,
+                4.0F, 24, player);
+    }
+
+    /** Ascended: while the rift is open, the key returns the player to the departure point, even on cooldown. */
+    private boolean returnThroughRift(ServerLevel level, ServerPlayer player, ItemStack stack, long now) {
+        AnchorLocation echo = stack.get(ModDataComponents.RIFT_ECHO);
+        if (echo == null) {
+            return false;
+        }
+        Long until = stack.get(ModDataComponents.RIFT_ECHO_UNTIL);
+        if (until == null || now > until || until - now > RIFT_TICKS) {
+            stack.remove(ModDataComponents.RIFT_ECHO);
+            stack.remove(ModDataComponents.RIFT_ECHO_UNTIL);
+            return false;
+        }
+        if (!echo.dimension().equals(level.dimension())) {
+            deny(level, player, Component.translatable(MESSAGE + "fail.wrong_dimension",
+                    dimensionName(echo.dimension())));
+            return true;
+        }
+        if (player.isPassenger()) {
+            deny(level, player, Component.translatable(MESSAGE + "riding"));
+            return true;
+        }
+        Vec3 target = echo.position();
+        AnchorSafety.Result result = AnchorSafety.check(level, player, target);
+        if (!result.isSafe()) {
+            deny(level, player, Component.translatable(result.translationKey()));
+            return true;
+        }
+        AnchorEffects.playDeparture(level, player.position());
+        player.connection.teleport(target.x, target.y, target.z, player.getYRot(), player.getXRot());
+        player.fallDistance = 0.0F;
+        AnchorEffects.playArrival(level, target);
+        stack.remove(ModDataComponents.RIFT_ECHO);
+        stack.remove(ModDataComponents.RIFT_ECHO_UNTIL);
+        return true;
     }
 
     private static void deny(ServerLevel level, ServerPlayer player, MutableComponent message) {
