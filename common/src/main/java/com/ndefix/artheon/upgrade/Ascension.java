@@ -30,6 +30,7 @@ public final class Ascension {
         if (item == ModItems.AEGIS_OF_THE_UNBROKEN) return "solar_retribution";
         if (item == ModItems.STORMCALLERS_SIGIL) return "tempest";
         if (item == ModItems.ARC_OF_THE_DAWN) return "sunburst";
+        if (item == ModItems.EYE_OF_THE_ABYSS) return "abyssal_trinity";
         if (item == ModItems.VEINSEEKERS_EYE) return "all_seeing";
         return null;
     }

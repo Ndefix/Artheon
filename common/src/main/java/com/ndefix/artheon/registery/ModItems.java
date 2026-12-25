@@ -31,6 +31,9 @@ public final class ModItems {
     public static final Item VEINSEEKERS_EYE = new VeinseekersEyeItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
+    public static final Item EYE_OF_THE_ABYSS = new EyeOfTheAbyssItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
     public static final Item ASCENSION_ALTAR = new BlockItem(ModBlocks.ASCENSION_ALTAR,
             new Item.Properties().rarity(Rarity.RARE));
 

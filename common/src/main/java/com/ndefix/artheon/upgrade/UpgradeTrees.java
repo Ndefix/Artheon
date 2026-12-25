@@ -28,6 +28,9 @@ public final class UpgradeTrees {
                 branch("piercing_light", UpgradeStat.PIERCE, 2.0));
         register(ModItems.VEINSEEKERS_EYE, recharge(),
                 branch("far_sight", UpgradeStat.RADIUS, 3.0), branch("lingering_vision", UpgradeStat.DURATION, 4.0));
+        register(ModItems.EYE_OF_THE_ABYSS, recharge(), overcharge(),
+                branch("unblinking", UpgradeStat.DURATION, 2.0));
+
     }
 
     private UpgradeTrees() {

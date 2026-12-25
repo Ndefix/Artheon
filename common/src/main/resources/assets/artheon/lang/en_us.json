@@ -203,5 +203,22 @@
   "ascension.artheon.all_seeing": "All-Seeing Eye",
   "ascension.artheon.all_seeing.desc1": "The pulse grants Night Vision and Haste",
   "ascension.artheon.all_seeing.desc2": "and makes hostile mobs glow.",
-  "itemGroup.artheon.main": "Artheon"
+  "itemGroup.artheon.main": "Artheon",
+  "item.artheon.eye_of_the_abyss": "Eye of the Abyss",
+  "entity.artheon.abyss_eye": "Eye of the Abyss",
+  "entity.artheon.abyss_beam": "Abyssal Gaze",
+  "tooltip.artheon.eye_of_the_abyss.description": "Press %s to open the eye",
+  "tooltip.artheon.eye_of_the_abyss.effect.1": "Its gaze burns monsters from above,",
+  "tooltip.artheon.eye_of_the_abyss.effect.2": "then erupts before it closes.",
+  "message.artheon.eye_of_the_abyss.use_slot_hint": "Put it in the artifact slot and press %s",
+  "message.artheon.eye_of_the_abyss.cooldown": "Eye of the Abyss is recharging: %s",
+  "message.artheon.eye_of_the_abyss.fail.not_loaded": "The area is not loaded yet",
+  "message.artheon.eye_of_the_abyss.fail.already_active": "Your eye is already open",
+  "message.artheon.eye_of_the_abyss.fail.too_many": "Too many eyes are open in this world",
+  "upgrade.artheon.branch.unblinking": "Unblinking",
+  "ascension.artheon.abyssal_trinity": "Abyssal Trinity",
+  "ascension.artheon.abyssal_trinity.desc1": "Two lesser eyes join the gaze",
+  "ascension.artheon.abyssal_trinity.desc2": "and burn two more monsters.",
+  "death.attack.artheon.abyss_eye": "%1$s was erased by the gaze of %2$s",
+  "death.attack.artheon.abyss_eye.player": "%1$s was erased by the gaze of %2$s"
 }

@@ -78,6 +78,8 @@ public final class ModEntities {
             .updateInterval(2)
             .build("dawn_bow");
 
+
+
     /** One arrow of light. Motion is simulated on both sides, so a low update interval is enough. */
     public static final EntityType<DawnArrowEntity> DAWN_ARROW = EntityType.Builder
             .<DawnArrowEntity>of(DawnArrowEntity::new, MobCategory.MISC)
@@ -88,6 +90,8 @@ public final class ModEntities {
             .clientTrackingRange(10)
             .updateInterval(20)
             .build("dawn_arrow");
+
+
 
     /** Effects of the ascended abilities. ALL_SEEING follows its owner, hence the short update interval. */
     public static final EntityType<com.ndefix.artheon.ascension.AscensionEffectEntity> ASCENSION_EFFECT = EntityType.Builder
@@ -100,6 +104,32 @@ public final class ModEntities {
             .clientTrackingRange(10)
             .updateInterval(2)
             .build("ascension_effect");
+
+
+
+    /** The eye of the Eye of the Abyss. Follows its owner, so it is synchronized often. */
+    public static final EntityType<com.ndefix.artheon.eye.AbyssEyeEntity> ABYSS_EYE = EntityType.Builder
+            .<com.ndefix.artheon.eye.AbyssEyeEntity>of(
+                    com.ndefix.artheon.eye.AbyssEyeEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(10)
+            .updateInterval(2)
+            .build("abyss_eye");
+
+    /** One gaze beam of the Eye of the Abyss. Lives less than a second. */
+    public static final EntityType<com.ndefix.artheon.eye.AbyssBeamEntity> ABYSS_BEAM = EntityType.Builder
+            .<com.ndefix.artheon.eye.AbyssBeamEntity>of(
+                    com.ndefix.artheon.eye.AbyssBeamEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(10)
+            .updateInterval(20)
+            .build("abyss_beam");
 
     private ModEntities() {
     }

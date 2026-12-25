@@ -54,6 +54,8 @@ final class ArtheonModNeoForgeClient {
         event.registerEntityRenderer(ModEntities.DAWN_BOW, DawnBowRenderer::new);
         event.registerEntityRenderer(ModEntities.DAWN_ARROW, DawnArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.ASCENSION_EFFECT, AscensionEffectRenderer::new);
+        event.registerEntityRenderer(ModEntities.ABYSS_EYE, AbyssEyeRenderer::new);
+        event.registerEntityRenderer(ModEntities.ABYSS_BEAM, AbyssBeamRenderer::new);
     }
 
     private static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {

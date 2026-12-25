@@ -45,6 +45,10 @@ public final class ModTags {
     public static final TagKey<Block> VEIN_IGNORED =
             TagKey.create(Registries.BLOCK, Constants.id("vein_ignored"));
 
+    /** Entities the Eye of the Abyss never burns (bosses). Extendable by datapacks. */
+    public static final TagKey<EntityType<?>> ABYSS_EYE_IMMUNE =
+            TagKey.create(Registries.ENTITY_TYPE, Constants.id("abyss_eye_immune"));
+
     private ModTags() {
     }
 }

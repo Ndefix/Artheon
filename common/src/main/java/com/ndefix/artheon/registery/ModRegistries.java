@@ -50,6 +50,7 @@ public final class ModRegistries {
         register.accept(Constants.id("ascension_altar"), com.ndefix.artheon.registry.ModItems.ASCENSION_ALTAR);
         register.accept(Constants.id("arc_of_the_dawn"), com.ndefix.artheon.registry.ModItems.ARC_OF_THE_DAWN);
         register.accept(Constants.id("veinseekers_eye"), com.ndefix.artheon.registry.ModItems.VEINSEEKERS_EYE);
+        register.accept(Constants.id("eye_of_the_abyss"), com.ndefix.artheon.registry.ModItems.EYE_OF_THE_ABYSS);
     }
 
     public static void registerEntityTypes(BiConsumer<ResourceLocation, EntityType<?>> register) {
@@ -60,6 +61,8 @@ public final class ModRegistries {
         register.accept(Constants.id("storm_arc"), com.ndefix.artheon.registry.ModEntities.STORM_ARC);
         register.accept(Constants.id("dawn_bow"), com.ndefix.artheon.registry.ModEntities.DAWN_BOW);
         register.accept(Constants.id("dawn_arrow"), com.ndefix.artheon.registry.ModEntities.DAWN_ARROW);
+        register.accept(Constants.id("abyss_eye"), com.ndefix.artheon.registry.ModEntities.ABYSS_EYE);
+        register.accept(Constants.id("abyss_beam"), com.ndefix.artheon.registry.ModEntities.ABYSS_BEAM);
         register.accept(Constants.id("ascension_effect"),
                 com.ndefix.artheon.registry.ModEntities.ASCENSION_EFFECT);
     }
